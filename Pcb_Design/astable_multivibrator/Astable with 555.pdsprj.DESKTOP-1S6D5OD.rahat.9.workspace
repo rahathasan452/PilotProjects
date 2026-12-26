@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<WORKSPACE>
+ <FRAME activeWindow="0">
+  <PLACEMENT>01d9d0cb00030000fffffffffffffff8000007800000040800000000000000170000077f000004070000000002000000078000000000000000170000077f00000407</PLACEMENT>
+  <WINDOW index="0" mode="00050a01" type="default" module="ISIS"/>
+ </FRAME>
+ <MODULE name="ARES">
+  <editor gridmode="2" xcursor="0" metric="1" scale="10" snapidx="3" zoom="10" gridmajor="0" gridminor="0" flipped="0" snap="0" snaprange="0" orgmode="0">
+   <centre y="0" x="0"/>
+   <origin y="0" x="0"/>
+   <world y2="12700000" x2="15240000" y1="-12700000" x1="-15240000"/>
+  </editor>
+ </MODULE>
+ <MODULE name="ISIS" lastSheetUid="1">
+  <editor gridmode="0" xcursor="0" metric="0" scale="124" snapidx="2" zoom="0" gridmajor="2540000" gridminor="254000" flipped="0" snap="254000" snaprange="127000" orgmode="0">
+   <centre y="0" x="0"/>
+   <origin y="0" x="0"/>
+   <world y2="8890000" x2="12700000" y1="-8890000" x1="-12700000"/>
+  </editor>
+ </MODULE>
+ <MODULE name="VSMDEBUG" lastSheetUid="1">
+  <PWI/>
+ </MODULE>
+</WORKSPACE>

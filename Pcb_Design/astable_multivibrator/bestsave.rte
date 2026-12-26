@@ -1,0 +1,236 @@
+ (routes 
+  (resolution mm 100000)
+  (parser
+  )
+  (parser
+  )
+  (structure_out
+   (layer TOP (type signal)
+   )
+   (layer I1 (type signal)
+   )
+   (layer I2 (type signal)
+   )
+   (layer I3 (type signal)
+   )
+   (layer I4 (type signal)
+   )
+   (layer I5 (type signal)
+   )
+   (layer I6 (type signal)
+   )
+   (layer I7 (type signal)
+   )
+   (layer I8 (type signal)
+   )
+   (layer I9 (type signal)
+   )
+   (layer I10 (type signal)
+   )
+   (layer I11 (type signal)
+   )
+   (layer I12 (type signal)
+   )
+   (layer I13 (type signal)
+   )
+   (layer I14 (type signal)
+   )
+   (layer BOT (type signal)
+   )
+  )
+  (library_out
+  (padstack $VIA#0_SIGNAL
+   (shape (circ TOP 76200 0 0))
+   (shape (circ I1 76200 0 0))
+   (shape (circ I2 76200 0 0))
+   (shape (circ I3 76200 0 0))
+   (shape (circ I4 76200 0 0))
+   (shape (circ I5 76200 0 0))
+   (shape (circ I6 76200 0 0))
+   (shape (circ I7 76200 0 0))
+   (shape (circ I8 76200 0 0))
+   (shape (circ I9 76200 0 0))
+   (shape (circ I10 76200 0 0))
+   (shape (circ I11 76200 0 0))
+   (shape (circ I12 76200 0 0))
+   (shape (circ I13 76200 0 0))
+   (shape (circ I14 76200 0 0))
+   (shape (circ BOT 76200 0 0))
+  )
+  (padstack $VIA#0_POWER
+   (shape (circ TOP 76200 0 0))
+   (shape (circ I1 76200 0 0))
+   (shape (circ I2 76200 0 0))
+   (shape (circ I3 76200 0 0))
+   (shape (circ I4 76200 0 0))
+   (shape (circ I5 76200 0 0))
+   (shape (circ I6 76200 0 0))
+   (shape (circ I7 76200 0 0))
+   (shape (circ I8 76200 0 0))
+   (shape (circ I9 76200 0 0))
+   (shape (circ I10 76200 0 0))
+   (shape (circ I11 76200 0 0))
+   (shape (circ I12 76200 0 0))
+   (shape (circ I13 76200 0 0))
+   (shape (circ I14 76200 0 0))
+   (shape (circ BOT 76200 0 0))
+  )
+  (padstack PS6
+   (shape (circ TOP 228600 0 0))
+   (shape (circ I1 228600 0 0))
+   (shape (circ I2 228600 0 0))
+   (shape (circ I3 228600 0 0))
+   (shape (circ I4 228600 0 0))
+   (shape (circ I5 228600 0 0))
+   (shape (circ I6 228600 0 0))
+   (shape (circ I7 228600 0 0))
+   (shape (circ I8 228600 0 0))
+   (shape (circ I9 228600 0 0))
+   (shape (circ I10 228600 0 0))
+   (shape (circ I11 228600 0 0))
+   (shape (circ I12 228600 0 0))
+   (shape (circ I13 228600 0 0))
+   (shape (circ I14 228600 0 0))
+   (shape (circ BOT 228600 0 0))
+  )
+  )
+  (network_out
+   (Net #00000 
+   (rule
+   )
+   (wire (path BOT 101600  889000 1524000 1143000 1524000 1143000 1464681
+     1926431 1464681)
+    (connect (terminal pin J1-0) (terminal pin U1-3))
+   )
+   (wire (path BOT 25400  889000 1524000 635000 1524000 381000 1778000
+     381000 2413000 635000 2667000 1460500 2667000 1651000 2857500)
+    (connect (terminal pin J1-0) (terminal pin R1-0))
+    (type protect)
+   )
+   (wire (path BOT 25400  1926431 1464681 2688431 2226681)
+    (connect (terminal pin U1-3) (terminal pin U1-7))
+    (type protect)
+   )
+   )
+   (Net #00001 
+   (rule
+   )
+   (wire (path BOT 101600  2667000 2857500 2667000 3073400 3429000 3073400)
+    (connect (terminal pin R1-1) (terminal pin RV1-1))
+   )
+   (wire (path BOT 25400  2688431 1972681 2921000 2205250 2921000 2794000
+     2857500 2857500 2667000 2857500)
+    (connect (terminal pin U1-6) (terminal pin R1-1))
+    (type protect)
+   )
+   )
+   (Net #00002 
+   (rule
+   )
+   (wire (path BOT 25400  1926431 1718681 1583319 1718681 1524000 1778000
+     635000 1778000 508000 1905000 508000 2286000 635000 2413000
+     1714500 2413000 1905000 2603500 1905000 3302000 2159000 3556000
+     4572000 3556000 4699000 3429000 4699000 1724661 4625339 1651000
+     4445000 1651000)
+    (connect (terminal pin U1-2) (terminal pin J2-0))
+    (type protect)
+   )
+   (wire (path BOT 25400  4445000 1651000 4318000 1651000 4191000 1524000
+     4191000 1333500)
+    (connect (terminal pin J2-0) (terminal pin R3-0))
+    (type protect)
+   )
+   )
+   (Net #00003 
+   (rule
+   )
+   (wire (path BOT 101600  3683000 3073400 3683000 2413000 3510330 2413000
+     3510330 2177307)
+    (connect (terminal pin RV1-2) (terminal pin C2-0))
+   )
+   (wire (path BOT 101600  3683000 3073400 3937000 3073400)
+    (connect (terminal pin RV1-2) (terminal pin RV1-0))
+   )
+   (wire (path BOT 101600  3510330 2177307 3048000 2177307 3048000 1905000
+     2921000 1905000 2921000 1727201 2688431 1727201 2688431 1718681)
+    (connect (terminal pin C2-0) (terminal pin U1-5))
+   )
+   (wire (path BOT 25400  1926431 1972681 2099681 1972681 2159000 2032000
+     2159000 3081269 2379731 3302000 3616045 3302000 3683000 3235045
+     3683000 3073400)
+    (connect (terminal pin U1-1) (terminal pin RV1-2))
+    (type protect)
+   )
+   )
+   (Net #00004 
+   (rule
+   )
+   (wire (path BOT 101600  2137092 595630 2137092 825500 2688431 825500
+     2688431 1464681)
+    (connect (terminal pin C1-0) (terminal pin U1-4))
+   )
+   )
+   (Net #00005 
+   (rule
+   )
+   (wire (path BOT 25400  3657023 686235 3657023 888323 3580041 965305
+     3225695 965305 3175000 1016000 3175000 1333500)
+    (connect (terminal pin D1-0) (terminal pin R3-1))
+    (type protect)
+   )
+   )
+   (Net GND 
+   (rule
+   )
+   (wire (path BOT 101600  889000 2032000 1143000 2032000 1143000 2226681
+     1926431 2226681)
+    (connect (terminal pin J1-1) (terminal pin U1-0))
+   )
+   (wire (path BOT 101600  3048000 444500 3403023 444500 3403023 686235)
+    (connect (terminal wire) (terminal pin D1-1))
+   )
+   (wire (path BOT 101600  3048000 444500 3048000 190500 2391092 190500
+     2391092 595630)
+    (connect (terminal wire) (terminal pin C1-1))
+   )
+   (wire (path BOT 101600  3048000 698500 3048000 444500)
+    (connect (terminal wire) (terminal wire))
+   )
+   (wire (path BOT 25400  3510330 1923307 3320306 1923307 2921000 1524001
+     2921000 825500 3048000 698500)
+    (connect (terminal pin C2-1) (terminal wire))
+    (type protect)
+   )
+   (wire (path BOT 25400  1926431 2226681 2032000 2332250 2032000 3175000
+     2286000 3429000 4127500 3429000 4254500 3302000 4254500 1905000)
+    (connect (terminal pin U1-0) (terminal wire))
+    (type protect)
+   )
+   (wire (path BOT 25400  4254500 1905000 4207900 1905000 4157552 1854652
+     3823066 1854652 3754411 1923307 3510330 1923307)
+    (connect (terminal wire) (terminal pin C2-1))
+    (type protect)
+   )
+   (wire (path BOT 25400  4254500 1905000 4445000 1905000)
+    (connect (terminal wire) (terminal pin J2-1))
+    (type protect)
+   )
+   )
+   (Net {NC-1} 
+   (via PS6 254000 3810000 (net {NC-1} )
+    (type protect))
+   )
+   (Net {NC-2} 
+   (via PS6 4826000 3810000 (net {NC-2} )
+    (type protect))
+   )
+   (Net {NC-3} 
+   (via PS6 4826000 254000 (net {NC-3} )
+    (type protect))
+   )
+   (Net {NC-4} 
+   (via PS6 254000 254000 (net {NC-4} )
+    (type protect))
+   )
+  )
+ )

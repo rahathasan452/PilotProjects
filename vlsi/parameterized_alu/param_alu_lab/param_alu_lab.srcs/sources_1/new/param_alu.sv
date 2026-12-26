@@ -1,122 +1,47 @@
-`timescale 1ns / 1ps
-
-module param_alu #(
-    parameter int WIDTH = 32
-) (
-    input  logic [WIDTH-1:0] a,
-    input  logic [WIDTH-1:0] b,
-    input  logic [3:0]       alu_op,
-    output logic [WIDTH-1:0] result,
-    output logic             zero,
-    output logic             carry,
-    output logic             overflow,
-    output logic             negative
+module alu #(
+    parameter WIDTH = 4
+)(
+    input  wire [WIDTH-1:0] a,
+    input  wire [WIDTH-1:0] b,
+    input  wire [2:0]       op,
+    output reg  [WIDTH-1:0] y,
+    output wire             zero,
+    output reg              carry,
+    output reg              overflow,
+    output wire             negative
 );
 
-    // Number of bits required to represent shift distances from 0 to WIDTH-1
-    localparam int SHIFT_W = (WIDTH > 1) ? $clog2(WIDTH) : 1;
+    localparam SHAMT_W = $clog2(WIDTH);
+    wire [WIDTH:0] add_ext = {1'b0, a} + {1'b0, b};
+    wire [WIDTH:0] sub_ext = {1'b0, a} - {1'b0, b};
 
-    // Opcode definitions
-    localparam logic [3:0] OP_ADD    = 4'b0000;
-    localparam logic [3:0] OP_SUB    = 4'b0001;
-    localparam logic [3:0] OP_AND    = 4'b0010;
-    localparam logic [3:0] OP_OR     = 4'b0011;
-    localparam logic [3:0] OP_XOR    = 4'b0100;
-    localparam logic [3:0] OP_NOR    = 4'b0101;
-    localparam logic [3:0] OP_SLL    = 4'b0110;
-    localparam logic [3:0] OP_SRL    = 4'b0111;
-    localparam logic [3:0] OP_SRA    = 4'b1000;
-    localparam logic [3:0] OP_SLT    = 4'b1001;
-    localparam logic [3:0] OP_SLTU   = 4'b1010;
-    localparam logic [3:0] OP_PASS_B = 4'b1011;
-
-    // Extended (WIDTH+1)-bit intermediates for clean carry/borrow extraction
-    logic [WIDTH:0]     add_ext;
-    logic [WIDTH:0]     sub_ext;
-    logic [SHIFT_W-1:0] shamt;
-
-    assign shamt   = b[SHIFT_W-1:0];
-    assign add_ext = {1'b0, a} + {1'b0, b};
-    assign sub_ext = {1'b0, a} - {1'b0, b};
-
-    always_comb begin
-        // Default assignments prevent latch inference
-        result   = '0;
+    always @(*) begin
+        y        = {WIDTH{1'b0}};
         carry    = 1'b0;
         overflow = 1'b0;
 
-        unique case (alu_op)
-            OP_ADD: begin
-                result   = add_ext[WIDTH-1:0];
+        case (op)
+            3'b000: begin // ADD
+                y        = add_ext[WIDTH-1:0];
                 carry    = add_ext[WIDTH];
-                overflow = (a[WIDTH-1] == b[WIDTH-1]) && (result[WIDTH-1] != a[WIDTH-1]);
+                overflow = (a[WIDTH-1] == b[WIDTH-1]) && (y[WIDTH-1] != a[WIDTH-1]);
             end
-
-            OP_SUB: begin
-                result   = sub_ext[WIDTH-1:0];
-                carry    = sub_ext[WIDTH]; // 1 indicates unsigned borrow (a < b)
-                overflow = (a[WIDTH-1] != b[WIDTH-1]) && (result[WIDTH-1] != a[WIDTH-1]);
+            3'b001: begin // SUB
+                y        = sub_ext[WIDTH-1:0];
+                carry    = ~sub_ext[WIDTH]; // 1 = no borrow
+                overflow = (a[WIDTH-1] != b[WIDTH-1]) && (y[WIDTH-1] != a[WIDTH-1]);
             end
-
-            OP_AND: begin
-                result = a & b;
-            end
-
-            OP_OR: begin
-                result = a | b;
-            end
-
-            OP_XOR: begin
-                result = a ^ b;
-            end
-
-            OP_NOR: begin
-                result = ~(a | b);
-            end
-
-            OP_SLL: begin
-                result = a << shamt;
-                if (shamt != '0) begin
-                    carry = a[WIDTH - shamt];
-                end
-            end
-
-            OP_SRL: begin
-                result = a >> shamt;
-                if (shamt != '0) begin
-                    carry = a[shamt - 1];
-                end
-            end
-
-            OP_SRA: begin
-                result = $signed(a) >>> shamt;
-                if (shamt != '0) begin
-                    carry = a[shamt - 1];
-                end
-            end
-
-            OP_SLT: begin
-                result = ($signed(a) < $signed(b)) ? {{(WIDTH-1){1'b0}}, 1'b1} : '0;
-            end
-
-            OP_SLTU: begin
-                result = (a < b) ? {{(WIDTH-1){1'b0}}, 1'b1} : '0;
-            end
-
-            OP_PASS_B: begin
-                result = b;
-            end
-
-            default: begin
-                result   = '0;
-                carry    = 1'b0;
-                overflow = 1'b0;
-            end
+            3'b010: y = a & b;                  // AND
+            3'b011: y = a | b;                  // OR
+            3'b100: y = a ^ b;                  // XOR
+            3'b101: y = a << b[SHAMT_W-1:0];    // SLL
+            3'b110: y = a >> b[SHAMT_W-1:0];    // SRL
+            3'b111: y = ($signed(a) < $signed(b)) ? {{(WIDTH-1){1'b0}}, 1'b1} : {WIDTH{1'b0}}; // SLT
+            default: y = {WIDTH{1'b0}};
         endcase
     end
 
-    // Status flags derived directly from final result
-    assign zero     = (result == '0);
-    assign negative = result[WIDTH-1];
+    assign zero     = (y == {WIDTH{1'b0}});
+    assign negative = y[WIDTH-1];
 
 endmodule

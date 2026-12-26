@@ -1,0 +1,20 @@
+# WireGuard configs & keys (contain private keys and tunnel endpoints)
+*.conf
+*.key
+*.pub
+*.pem
+
+# WireGuard QR codes (encode private keys)
+*-qr.png
+*qr*.png
+wg-*.png
+
+# playit.gg agent secrets / config backups
+playit.toml
+*.toml
+
+# Generic local secrets & env files
+.env
+.env.*
+*secret*
+*private*

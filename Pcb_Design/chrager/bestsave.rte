@@ -171,33 +171,37 @@
    (Net GND 
    (rule
    )
-   (wire (path BOT 76200  -150000 -3323000 -150000 -4361518 -651643 -4361518)
-    (connect (terminal pin J2-1) (terminal pin D5-1))
-   )
-   (wire (path BOT 76200  -1676695 -2832842 -1676695 -3048000 -1400230 -3048000
-     -1400230 -3684916)
-    (connect (terminal pin C3-0) (terminal pin C1-1))
-   )
-   (wire (path BOT 76200  -2335800 -2467920 -2335800 -1905000 -1586500 -1905000
+   (wire (path BOT 76200  -2335800 -2467920 -2335800 -1968500 -1586500 -1968500
      -1586500 -2263500)
     (connect (terminal pin D1-0) (terminal pin U1-1))
    )
-   (wire (path BOT 76200  -1586500 -2263500 -1586500 -2603500 -1676695 -2603500
-     -1676695 -2832842)
-    (connect (terminal pin U1-1) (terminal pin C3-0))
-   )
-   (wire (path BOT 76200  -2335800 -2467920 -2730500 -2467920 -2730500 -3708000
+   (wire (path BOT 76200  -2335800 -2467920 -2794000 -2467920 -2794000 -3708000
      -2320610 -3708000)
     (connect (terminal pin D1-0) (terminal pin D3-0))
    )
-   (wire (path BOT 76200  -1400230 -4361518 -1400230 -4560892 -1403645 -4560892)
-    (connect (terminal wire) (terminal pin C2-1))
+   (wire (path BOT 76200  -1676695 -2832842 -1676695 -2610995 -1583818 -2518118
+     -1583818 -2266182 -1586500 -2263500)
+    (connect (terminal pin C3-0) (terminal pin U1-1))
+    (type protect)
    )
-   (wire (path BOT 76200  -1400230 -4361518 -651643 -4361518)
-    (connect (terminal wire) (terminal pin D5-1))
+   (wire (path BOT 76200  -1400230 -3684916 -1400230 -3425770 -1651000 -3175000
+     -1676695 -3149305 -1676695 -2832842)
+    (connect (terminal pin C1-1) (terminal pin C3-0))
+    (type protect)
    )
-   (wire (path BOT 76200  -1400230 -3684916 -1400230 -4361518)
-    (connect (terminal pin C1-1) (terminal wire))
+   (wire (path BOT 76200  -1400230 -3684916 -1403645 -3688331 -1403645 -4560892)
+    (connect (terminal pin C1-1) (terminal pin C2-1))
+    (type protect)
+   )
+   (wire (path BOT 76200  -1403645 -4560892 -1265537 -4699000 -762000 -4699000
+     -651643 -4588643 -651643 -4361518)
+    (connect (terminal pin C2-1) (terminal pin D5-1))
+    (type protect)
+   )
+   (wire (path BOT 76200  -651643 -4361518 -537064 -4361518 -521422 -4345876
+     -225433 -4345876 -150000 -4270443 -150000 -3323000)
+    (connect (terminal pin D5-1) (terminal pin J2-1))
+    (type protect)
    )
    )
    (Net {NC-1} 

@@ -1,0 +1,20 @@
+[
+    {
+        "InstFile": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/top_tang9k.v",
+        "InstLine": 1,
+        "InstName": "top_tang9k",
+        "ModuleFile": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/top_tang9k.v",
+        "ModuleLine": 1,
+        "ModuleName": "top_tang9k",
+        "SubInsts": [
+            {
+                "InstFile": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/top_tang9k.v",
+                "InstLine": 74,
+                "InstName": "u_alu",
+                "ModuleFile": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/alu.v",
+                "ModuleLine": 1,
+                "ModuleName": "alu"
+            }
+        ]
+    }
+]

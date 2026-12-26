@@ -1,0 +1,20 @@
+{
+    "Device": "GW1NR-9C",
+    "Files": [
+        {
+            "Path": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/alu.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/src/top_tang9k.v",
+            "Type": "verilog"
+        }
+    ],
+    "IncludePath": [
+    ],
+    "LoopLimit": 2000,
+    "ResultFile": "D:/Project/PilotProjects/vlsi/parameterized_alu/tang9k_alu_showcase/alu_tang9k/impl/temp/rtl_parser.result",
+    "Top": "top_tang9k",
+    "VerilogStd": "verilog_2001",
+    "VhdlStd": "vhdl_93"
+}

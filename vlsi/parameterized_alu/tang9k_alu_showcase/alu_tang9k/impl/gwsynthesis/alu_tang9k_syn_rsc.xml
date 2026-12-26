@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="top_tang9k" Register="52" Alu="43" Lut="53" T_Register="52(52)" T_Alu="51(43)" T_Lut="56(53)">
+ <SubModule name="u_alu" Alu="8" Lut="3" T_Alu="8(8)" T_Lut="3(3)"/>
+</Module>
