@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>Tech-Savvy Tutorials, Fixes, Homelab &amp; DIY Tech</title>
+    <dateCreated>Sun, 27 Dec 2026 10:35:37 GMT</dateCreated>
+    <dateModified>Sun, 27 Dec 2026 10:35:37 GMT</dateModified>
+    <docs>http://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline text="DIY Electronics, Maker, SBC &amp; Microcontrollers" title="DIY Electronics, Maker, SBC &amp; Microcontrollers">
+      <outline type="rss" text="Hackaday" title="Hackaday" xmlUrl="https://hackaday.com/feed/" htmlUrl="https://hackaday.com" />
+      <outline type="rss" text="Adafruit Blog" title="Adafruit Blog" xmlUrl="https://blog.adafruit.com/feed/" htmlUrl="https://blog.adafruit.com" />
+      <outline type="rss" text="Arduino Blog" title="Arduino Blog" xmlUrl="https://blog.arduino.cc/feed/" htmlUrl="https://blog.arduino.cc" />
+      <outline type="rss" text="CNX Software (SBC &amp; Embedded)" title="CNX Software (SBC &amp; Embedded)" xmlUrl="https://www.cnx-software.com/feed/" htmlUrl="https://www.cnx-software.com" />
+      <outline type="rss" text="Make: Magazine" title="Make: Magazine" xmlUrl="https://makezine.com/feed/" htmlUrl="https://makezine.com" />
+      <outline type="rss" text="Home Assistant Blog" title="Home Assistant Blog" xmlUrl="https://www.home-assistant.io/atom.xml" htmlUrl="https://www.home-assistant.io/blog/" />
+      <outline type="rss" text="Seeed Studio Blog" title="Seeed Studio Blog" xmlUrl="https://www.seeedstudio.com/blog/feed/" htmlUrl="https://www.seeedstudio.com/blog/" />
+      <outline type="rss" text="Random Nerd Tutorials (ESP32/ESP8266/RPi)" title="Random Nerd Tutorials (ESP32/ESP8266/RPi)" xmlUrl="https://randomnerdtutorials.com/feed/" htmlUrl="https://randomnerdtutorials.com" />
+      <outline type="rss" text="Liliputing (Mini PCs &amp; DIY)" title="Liliputing (Mini PCs &amp; DIY)" xmlUrl="https://liliputing.com/feed/" htmlUrl="https://liliputing.com" />
+      <outline type="rss" text="Raspberry Pi Official Blog" title="Raspberry Pi Official Blog" xmlUrl="https://www.raspberrypi.com/news/feed/" htmlUrl="https://www.raspberrypi.com/news/" />
+      <outline type="rss" text="Bambu Lab Blog (3D Printing)" title="Bambu Lab Blog (3D Printing)" xmlUrl="https://blog.bambulab.com/feed/" htmlUrl="https://blog.bambulab.com" />
+    </outline>
+    <outline text="Self-Hosting, Homelab &amp; Networking" title="Self-Hosting, Homelab &amp; Networking">
+      <outline type="rss" text="selfh.st" title="selfh.st" xmlUrl="https://selfh.st/rss/" htmlUrl="https://selfh.st" />
+      <outline type="rss" text="ServeTheHome" title="ServeTheHome" xmlUrl="https://www.servethehome.com/feed/" htmlUrl="https://www.servethehome.com" />
+      <outline type="rss" text="Jeff Geerling" title="Jeff Geerling" xmlUrl="https://www.jeffgeerling.com/blog.xml" htmlUrl="https://www.jeffgeerling.com" />
+      <outline type="rss" text="Tailscale Blog" title="Tailscale Blog" xmlUrl="https://tailscale.com/blog/index.xml" htmlUrl="https://tailscale.com/blog/" />
+      <outline type="rss" text="Cloudflare Blog" title="Cloudflare Blog" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com" />
+      <outline type="rss" text="Packet Pushers" title="Packet Pushers" xmlUrl="https://feeds.packetpushers.net/packetpushersfullfeed/" htmlUrl="https://packetpushers.net" />
+      <outline type="rss" text="noted.lol (Self-Hosted Apps)" title="noted.lol (Self-Hosted Apps)" xmlUrl="https://fossfeed.com/noted/rss.xml" htmlUrl="https://noted.lol" />
+      <outline type="rss" text="Mariushosting (NAS &amp; Docker)" title="Mariushosting (NAS &amp; Docker)" xmlUrl="https://mariushosting.com/feed/" htmlUrl="https://mariushosting.com" />
+      <outline type="rss" text="Techno Tim" title="Techno Tim" xmlUrl="https://technotim.com/feed.xml" htmlUrl="https://technotim.com" />
+    </outline>
+    <outline text="Linux, Open Source &amp; SysAdmin" title="Linux, Open Source &amp; SysAdmin">
+      <outline type="rss" text="It's FOSS" title="It's FOSS" xmlUrl="https://feed.itsfoss.com/" htmlUrl="https://itsfoss.com" />
+      <outline type="rss" text="OMG! Ubuntu" title="OMG! Ubuntu" xmlUrl="https://www.omgubuntu.co.uk/feed" htmlUrl="https://www.omgubuntu.co.uk" />
+      <outline type="rss" text="Phoronix" title="Phoronix" xmlUrl="https://www.phoronix.com/rss.php" htmlUrl="https://www.phoronix.com" />
+      <outline type="rss" text="LWN.net" title="LWN.net" xmlUrl="https://lwn.net/headlines/newrss" htmlUrl="https://lwn.net" />
+      <outline type="rss" text="Linuxiac" title="Linuxiac" xmlUrl="https://linuxiac.com/feed/" htmlUrl="https://linuxiac.com" />
+      <outline type="rss" text="Arch Linux News" title="Arch Linux News" xmlUrl="https://archlinux.org/feeds/news/" htmlUrl="https://archlinux.org" />
+      <outline type="rss" text="GamingOnLinux" title="GamingOnLinux" xmlUrl="https://www.gamingonlinux.com/article_rss.php" htmlUrl="https://www.gamingonlinux.com" />
+      <outline type="rss" text="Fedora Magazine" title="Fedora Magazine" xmlUrl="https://fedoramagazine.org/feed/" htmlUrl="https://fedoramagazine.org" />
+      <outline type="rss" text="Tecmint (Linux Tutorials)" title="Tecmint (Linux Tutorials)" xmlUrl="https://www.tecmint.com/blog/rss/" htmlUrl="https://www.tecmint.com" />
+      <outline type="rss" text="Linux Handbook" title="Linux Handbook" xmlUrl="https://linuxhandbook.com/rss/" htmlUrl="https://linuxhandbook.com" />
+      <outline type="rss" text="FOSS Post" title="FOSS Post" xmlUrl="https://fosspost.org/feed/" htmlUrl="https://fosspost.org" />
+      <outline type="rss" text="DebugPoint (Linux Tutorials)" title="DebugPoint (Linux Tutorials)" xmlUrl="https://www.debugpoint.com/feed/" htmlUrl="https://www.debugpoint.com" />
+      <outline type="rss" text="Linux Uprising" title="Linux Uprising" xmlUrl="https://www.linuxuprising.com/feeds/posts/default?alt=rss" htmlUrl="https://www.linuxuprising.com" />
+      <outline type="rss" text="NixOS Announcements" title="NixOS Announcements" xmlUrl="https://nixos.org/blog/announcements-rss.xml" htmlUrl="https://nixos.org/blog/" />
+      <outline type="rss" text="Debian News" title="Debian News" xmlUrl="https://www.debian.org/News/news" htmlUrl="https://www.debian.org/News/" />
+      <outline type="rss" text="Ubuntu Blog" title="Ubuntu Blog" xmlUrl="https://ubuntu.com/blog/feed" htmlUrl="https://ubuntu.com/blog" />
+    </outline>
+    <outline text="Windows, Android, Tweaks &amp; Tech Fixes" title="Windows, Android, Tweaks &amp; Tech Fixes">
+      <outline type="rss" text="How-To Geek" title="How-To Geek" xmlUrl="https://www.howtogeek.com/feed/" htmlUrl="https://www.howtogeek.com" />
+      <outline type="rss" text="gHacks Technology News" title="gHacks Technology News" xmlUrl="https://www.ghacks.net/feed/" htmlUrl="https://www.ghacks.net" />
+      <outline type="rss" text="BleepingComputer" title="BleepingComputer" xmlUrl="https://www.bleepingcomputer.com/feed/" htmlUrl="https://www.bleepingcomputer.com" />
+      <outline type="rss" text="XDA Developers" title="XDA Developers" xmlUrl="https://www.xda-developers.com/feed/" htmlUrl="https://www.xda-developers.com" />
+      <outline type="rss" text="MakeUseOf" title="MakeUseOf" xmlUrl="https://www.makeuseof.com/feed/" htmlUrl="https://www.makeuseof.com" />
+      <outline type="rss" text="Lifehacker" title="Lifehacker" xmlUrl="https://lifehacker.com/feed/rss" htmlUrl="https://lifehacker.com" />
+      <outline type="rss" text="Neowin" title="Neowin" xmlUrl="https://www.neowin.net/news/rss/" htmlUrl="https://www.neowin.net" />
+      <outline type="rss" text="Winaero" title="Winaero" xmlUrl="https://winaero.com/feed/" htmlUrl="https://winaero.com" />
+      <outline type="rss" text="Android Police" title="Android Police" xmlUrl="https://www.androidpolice.com/feed/" htmlUrl="https://www.androidpolice.com" />
+      <outline type="rss" text="9to5Google" title="9to5Google" xmlUrl="https://9to5google.com/feed/" htmlUrl="https://9to5google.com" />
+      <outline type="rss" text="iFixit News &amp; Repair Guides" title="iFixit News &amp; Repair Guides" xmlUrl="https://www.ifixit.com/News/rss" htmlUrl="https://www.ifixit.com/News" />
+      <outline type="rss" text="TorrentFreak" title="TorrentFreak" xmlUrl="https://torrentfreak.com/feed/" htmlUrl="https://torrentfreak.com" />
+      <outline type="rss" text="Fossbytes" title="Fossbytes" xmlUrl="https://fossbytes.com/feed/" htmlUrl="https://fossbytes.com" />
+      <outline type="rss" text="AskVG (Windows Tips &amp; Tricks)" title="AskVG (Windows Tips &amp; Tricks)" xmlUrl="https://www.askvg.com/feed/" htmlUrl="https://www.askvg.com" />
+    </outline>
+    <outline text="PC Hardware, Benchmarks &amp; Reviews" title="PC Hardware, Benchmarks &amp; Reviews">
+      <outline type="rss" text="Tom's Hardware" title="Tom's Hardware" xmlUrl="https://www.tomshardware.com/feeds.xml" htmlUrl="https://www.tomshardware.com" />
+      <outline type="rss" text="TechSpot" title="TechSpot" xmlUrl="https://www.techspot.com/backend.xml" htmlUrl="https://www.techspot.com" />
+      <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="https://feeds.arstechnica.com/arstechnica/index" htmlUrl="https://arstechnica.com" />
+      <outline type="rss" text="Notebookcheck Reviews" title="Notebookcheck Reviews" xmlUrl="https://www.notebookcheck.net/RSS-Feed-Notebook-Reviews.8156.0.html" htmlUrl="https://www.notebookcheck.net" />
+      <outline type="rss" text="Guru3D" title="Guru3D" xmlUrl="https://www.guru3d.com/rss.xml" htmlUrl="https://www.guru3d.com" />
+      <outline type="rss" text="TechPowerUp News" title="TechPowerUp News" xmlUrl="https://www.techpowerup.com/rss/news" htmlUrl="https://www.techpowerup.com" />
+      <outline type="rss" text="Wccftech" title="Wccftech" xmlUrl="https://wccftech.com/feed/" htmlUrl="https://wccftech.com" />
+      <outline type="rss" text="StorageReview" title="StorageReview" xmlUrl="https://www.storagereview.com/feed" htmlUrl="https://www.storagereview.com" />
+      <outline type="rss" text="PCWorld" title="PCWorld" xmlUrl="https://www.pcworld.com/feed" htmlUrl="https://www.pcworld.com" />
+    </outline>
+    <outline text="Developer Tutorials &amp; Deep Dives" title="Developer Tutorials &amp; Deep Dives">
+      <outline type="rss" text="freeCodeCamp News" title="freeCodeCamp News" xmlUrl="https://www.freecodecamp.org/news/rss/" htmlUrl="https://www.freecodecamp.org/news/" />
+      <outline type="rss" text="DEV Community" title="DEV Community" xmlUrl="https://dev.to/feed" htmlUrl="https://dev.to" />
+      <outline type="rss" text="Hacker News - Best" title="Hacker News - Best" xmlUrl="https://hnrss.org/best" htmlUrl="https://news.ycombinator.com/best" />
+      <outline type="rss" text="Lobsters" title="Lobsters" xmlUrl="https://lobste.rs/rss" htmlUrl="https://lobste.rs" />
+      <outline type="rss" text="Real Python" title="Real Python" xmlUrl="https://realpython.com/atom.xml" htmlUrl="https://realpython.com" />
+      <outline type="rss" text="Julia Evans (Wizard Zines)" title="Julia Evans (Wizard Zines)" xmlUrl="https://jvns.ca/atom.xml" htmlUrl="https://jvns.ca" />
+      <outline type="rss" text="Smashing Magazine" title="Smashing Magazine" xmlUrl="https://www.smashingmagazine.com/feed/" htmlUrl="https://www.smashingmagazine.com" />
+      <outline type="rss" text="DigitalOcean Community Tutorials" title="DigitalOcean Community Tutorials" xmlUrl="https://www.digitalocean.com/rss/community/tutorials.atom" htmlUrl="https://www.digitalocean.com/community/tutorials" />
+      <outline type="rss" text="CSS-Tricks" title="CSS-Tricks" xmlUrl="https://css-tricks.com/feed/" htmlUrl="https://css-tricks.com" />
+      <outline type="rss" text="The Rust Programming Language Blog" title="The Rust Programming Language Blog" xmlUrl="https://blog.rust-lang.org/feed.xml" htmlUrl="https://blog.rust-lang.org" />
+      <outline type="rss" text="The Go Blog" title="The Go Blog" xmlUrl="https://go.dev/blog/feed.atom" htmlUrl="https://go.dev/blog/" />
+    </outline>
+  </body>
+</opml>

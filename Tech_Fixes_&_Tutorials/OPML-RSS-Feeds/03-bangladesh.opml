@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>Bangladesh News, Economy, Tech &amp; Communities</title>
+    <dateCreated>Sun, 27 Dec 2026 10:35:37 GMT</dateCreated>
+    <dateModified>Sun, 27 Dec 2026 10:35:37 GMT</dateModified>
+    <docs>http://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline text="English Dailies &amp; National News" title="English Dailies &amp; National News">
+      <outline type="rss" text="The Daily Star - Frontpage" title="The Daily Star - Frontpage" xmlUrl="https://www.thedailystar.net/taxonomy/term/107/rss.xml" htmlUrl="https://www.thedailystar.net" />
+      <outline type="rss" text="The Daily Star - Bangladesh" title="The Daily Star - Bangladesh" xmlUrl="https://www.thedailystar.net/taxonomy/term/283517/rss.xml" htmlUrl="https://www.thedailystar.net/news/bangladesh" />
+      <outline type="rss" text="The Daily Star - Business" title="The Daily Star - Business" xmlUrl="https://www.thedailystar.net/taxonomy/term/2/rss.xml" htmlUrl="https://www.thedailystar.net/business" />
+      <outline type="rss" text="The Daily Star - Tech &amp; Startup" title="The Daily Star - Tech &amp; Startup" xmlUrl="https://www.thedailystar.net/taxonomy/term/283065/rss.xml" htmlUrl="https://www.thedailystar.net/tech-startup" />
+      <outline type="rss" text="The Daily Star - Sports" title="The Daily Star - Sports" xmlUrl="https://www.thedailystar.net/taxonomy/term/3/rss.xml" htmlUrl="https://www.thedailystar.net/sports" />
+      <outline type="rss" text="The Daily Star - Opinion" title="The Daily Star - Opinion" xmlUrl="https://www.thedailystar.net/taxonomy/term/4/rss.xml" htmlUrl="https://www.thedailystar.net/opinion" />
+      <outline type="rss" text="The Business Standard - Top News" title="The Business Standard - Top News" xmlUrl="https://www.tbsnews.net/top-news/rss.xml" htmlUrl="https://www.tbsnews.net" />
+      <outline type="rss" text="The Business Standard - Bangladesh" title="The Business Standard - Bangladesh" xmlUrl="https://www.tbsnews.net/bangladesh/rss.xml" htmlUrl="https://www.tbsnews.net/bangladesh" />
+      <outline type="rss" text="The Business Standard - Economy" title="The Business Standard - Economy" xmlUrl="https://www.tbsnews.net/economy/rss.xml" htmlUrl="https://www.tbsnews.net/economy" />
+      <outline type="rss" text="The Business Standard - Tech" title="The Business Standard - Tech" xmlUrl="https://www.tbsnews.net/tech/rss.xml" htmlUrl="https://www.tbsnews.net/tech" />
+      <outline type="rss" text="Dhaka Tribune (via Google News)" title="Dhaka Tribune (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Adhakatribune.com&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.dhakatribune.com" />
+      <outline type="rss" text="BSS (Bangladesh Sangbad Sangstha)" title="BSS (Bangladesh Sangbad Sangstha)" xmlUrl="https://www.bssnews.net/rss/rss.xml" htmlUrl="https://www.bssnews.net" />
+      <outline type="rss" text="bdnews24.com English (via Google News)" title="bdnews24.com English (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Abdnews24.com&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://bdnews24.com" />
+      <outline type="rss" text="The Financial Express BD (via Google News)" title="The Financial Express BD (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Athefinancialexpress.com.bd&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://thefinancialexpress.com.bd" />
+      <outline type="rss" text="New Age Bangladesh (via Google News)" title="New Age Bangladesh (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Anewagebd.net&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.newagebd.net" />
+      <outline type="rss" text="UNB - United News of Bangladesh (via Google News)" title="UNB - United News of Bangladesh (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Aunb.com.bd&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://unb.com.bd" />
+      <outline type="rss" text="Daily Sun (via Google News)" title="Daily Sun (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Adaily-sun.com&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.daily-sun.com" />
+    </outline>
+    <outline text="Bangla Dailies &amp; Portals" title="Bangla Dailies &amp; Portals">
+      <outline type="rss" text="Prothom Alo (প্রথম আলো)" title="Prothom Alo (প্রথম আলো)" xmlUrl="https://www.prothomalo.com/stories.rss" htmlUrl="https://www.prothomalo.com" />
+      <outline type="rss" text="BBC Bangla (বিবিসি বাংলা)" title="BBC Bangla (বিবিসি বাংলা)" xmlUrl="https://feeds.bbci.co.uk/bengali/rss.xml" htmlUrl="https://www.bbc.com/bengali" />
+      <outline type="rss" text="DW Bangla (ডয়চে ভেলে বাংলা)" title="DW Bangla (ডয়চে ভেলে বাংলা)" xmlUrl="https://rss.dw.com/rdf/rss-ben-all" htmlUrl="https://www.dw.com/bn" />
+      <outline type="rss" text="The Daily Ittefaq (দৈনিক ইত্তেফাক)" title="The Daily Ittefaq (দৈনিক ইত্তেফাক)" xmlUrl="https://www.ittefaq.com.bd/feed/" htmlUrl="https://www.ittefaq.com.bd" />
+      <outline type="rss" text="Bangla Tribune (বাংলা ট্রিবিউন)" title="Bangla Tribune (বাংলা ট্রিবিউন)" xmlUrl="https://www.banglatribune.com/feed/" htmlUrl="https://www.banglatribune.com" />
+      <outline type="rss" text="Jago News 24 (জাগো নিউজ ২৪)" title="Jago News 24 (জাগো নিউজ ২৪)" xmlUrl="https://www.jagonews24.com/rss/rss.xml" htmlUrl="https://www.jagonews24.com" />
+      <outline type="rss" text="Prothom Alo English" title="Prothom Alo English" xmlUrl="https://en.prothomalo.com/stories.rss" htmlUrl="https://en.prothomalo.com" />
+      <outline type="rss" text="Jugantor - যুগান্তর (via Google News BN)" title="Jugantor - যুগান্তর (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Ajugantor.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.jugantor.com" />
+      <outline type="rss" text="Kaler Kantho - কালের কণ্ঠ (via Google News BN)" title="Kaler Kantho - কালের কণ্ঠ (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Akalerkantho.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.kalerkantho.com" />
+      <outline type="rss" text="Samakal - সমকাল (via Google News BN)" title="Samakal - সমকাল (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Asamakal.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://samakal.com" />
+      <outline type="rss" text="Dhaka Post - ঢাকা পোস্ট (via Google News BN)" title="Dhaka Post - ঢাকা পোস্ট (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Adhakapost.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.dhakapost.com" />
+      <outline type="rss" text="RisingBD - রাইজিংবিডি (via Google News BN)" title="RisingBD - রাইজিংবিডি (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Arisingbd.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.risingbd.com" />
+      <outline type="rss" text="Somoy News - সময় টিভি (via Google News BN)" title="Somoy News - সময় টিভি (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Asomoynews.tv&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.somoynews.tv" />
+      <outline type="rss" text="bdnews24 Bangla (via Google News BN)" title="bdnews24 Bangla (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Abangla.bdnews24.com&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://bangla.bdnews24.com" />
+    </outline>
+    <outline text="Bangladesh Economy, DSE &amp; Startups" title="Bangladesh Economy, DSE &amp; Startups">
+      <outline type="rss" text="Future Startup" title="Future Startup" xmlUrl="https://futurestartup.com/feed/" htmlUrl="https://futurestartup.com" />
+      <outline type="rss" text="LightCastle Partners" title="LightCastle Partners" xmlUrl="https://lightcastlepartners.com/feed/" htmlUrl="https://www.lightcastlebd.com" />
+      <outline type="rss" text="DSE &amp; Bangladesh Economy (via Google News)" title="DSE &amp; Bangladesh Economy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=DSE%20OR%20%22Dhaka%20Stock%20Exchange%22%20OR%20%22Bangladesh%20economy%22%20OR%20GDP%20OR%20remittance&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Bangladesh Startups, VC &amp; Fintech (via Google News)" title="Bangladesh Startups, VC &amp; Fintech (via Google News)" xmlUrl="https://news.google.com/rss/search?q=Bangladesh%20startup%20OR%20fintech%20OR%20bKash%20OR%20Nagad%20OR%20Pathao%20OR%20ShopUp&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Bangladesh Bank &amp; Monetary Policy (via Google News)" title="Bangladesh Bank &amp; Monetary Policy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=%22Bangladesh%20Bank%22%20inflation%20OR%20interest%20rate%20OR%20reserve%20OR%20forex&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="The Financial Express - Economy (via Google News)" title="The Financial Express - Economy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Athefinancialexpress.com.bd%2Feconomy&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://thefinancialexpress.com.bd/economy" />
+      <outline type="rss" text="The Financial Express - Stock Market (via Google News)" title="The Financial Express - Stock Market (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Athefinancialexpress.com.bd%2Fstock&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://thefinancialexpress.com.bd/stock" />
+    </outline>
+    <outline text="Bangladesh Tech, Science &amp; Communities" title="Bangladesh Tech, Science &amp; Communities">
+      <outline type="rss" text="TrickBD - Latest Posts" title="TrickBD - Latest Posts" xmlUrl="https://trick.bd/rss/latest-posts" htmlUrl="https://trick.bd" />
+      <outline type="rss" text="TrickBD - Education" title="TrickBD - Education" xmlUrl="https://trick.bd/rss/category/education" htmlUrl="https://trick.bd" />
+      <outline type="rss" text="Roar Bangla (via Google News BN)" title="Roar Bangla (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Aroar.media%2Fbangla&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://roar.media/bangla" />
+      <outline type="rss" text="Bangladesh Tech &amp; IT News (via Google News EN)" title="Bangladesh Tech &amp; IT News (via Google News EN)" xmlUrl="https://news.google.com/rss/search?q=Bangladesh%20telecom%20OR%20ISP%20OR%20%22software%22%20OR%20%22IT%20sector%22%20OR%20BASIS&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Techtunes - টেকটিউনস (via Google News BN)" title="Techtunes - টেকটিউনস (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Atechtunes.io&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.techtunes.io" />
+    </outline>
+  </body>
+</opml>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play in mpv (Android)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 100%;
+      min-width: 340px;
+      max-width: 480px;
+      max-height: 600px;
+      overflow-y: auto;
+      background: #14161a;
+      color: #f1f5f9;
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+      font-size: 13px;
+      padding: 12px;
+    }
+    body::-webkit-scrollbar,
+    .picker-list::-webkit-scrollbar,
+    .stream-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    body::-webkit-scrollbar-track,
+    .picker-list::-webkit-scrollbar-track,
+    .stream-list::-webkit-scrollbar-track {
+      background: #14161a;
+    }
+    body::-webkit-scrollbar-thumb,
+    .picker-list::-webkit-scrollbar-thumb,
+    .stream-list::-webkit-scrollbar-thumb {
+      background: #2e3440;
+      border-radius: 3px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+      display: inline-block;
+    }
+    .dot.active { background: #22c55e; }
+    .sub-badge {
+      font-size: 11px;
+      color: #86efac;
+      background: #14532d66;
+      border: 1px solid #166534;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .icon-btn {
+      background: #1e222a;
+      color: #cbd5e1;
+      border: 1px solid #2e3440;
+      border-radius: 7px;
+      min-width: 32px;
+      height: 30px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .icon-btn.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+    .panel {
+      display: none;
+      background: #1a1d24;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .panel.open { display: block; }
+    .field { margin-bottom: 8px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      background: #1e222a;
+      color: #f1f5f9;
+      border: 1px solid #2e3440;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #3b82f6; }
+    .grow { flex: 1; min-width: 0; }
+    .full { width: 100%; }
+    .ep-input { width: 46px; text-align: center; padding: 7px 4px; }
+    .tap-btn {
+      background: #272c36;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tap-btn.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .player-pill {
+      background: #1a1d24;
+      color: #94a3b8;
+      border: 1px solid #2e3440;
+      border-radius: 7px;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .player-pill.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .primary-btn:disabled {
+      background: #2a2f3a;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .secondary-btn {
+      width: 100%;
+      padding: 8px 10px;
+      background: #1e222a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .picker-list {
+      display: block;
+      max-height: 170px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+      margin-bottom: 7px;
+    }
+    .picker-item {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      background: #14161a;
+      border: 1px solid #272c36;
+      border-radius: 6px;
+      padding: 8px 9px;
+      line-height: 1.35;
+      font-size: 12px;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .picker-item:last-child { margin-bottom: 0; }
+    .picker-item.selected {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .picker-msg {
+      font-size: 11.5px;
+      color: #64748b;
+      padding: 6px 2px;
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: #60a5fa;
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+    .list-title {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sort-toggle {
+      display: inline-flex;
+      background: #111318;
+      border-radius: 6px;
+      padding: 2px;
+      border: 1px solid #2e3440;
+    }
+    .sort-toggle button {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .sort-toggle button.active {
+      background: #334155;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .stream-list {
+      display: block;
+      max-height: 210px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+    }
+    .stream-item {
+      background: #1a1d24;
+      border: 1px solid #272c36;
+      border-radius: 8px;
+      padding: 8px 9px;
+      margin-bottom: 6px;
+    }
+    .stream-item.top { border-color: #2563eb99; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .badge-master { background: #1e3a8a; color: #93c5fd; border: 1px solid #2563eb66; }
+    .badge-hls    { background: #312e81; color: #c7d2fe; border: 1px solid #4f46e566; }
+    .badge-size   { background: #134e4a; color: #5eead4; border: 1px solid #0d948866; }
+    .badge-new    { background: #14532d; color: #86efac; border: 1px solid #16a34a66; }
+    .badge-subs   { background: #3b0764; color: #e9d5ff; border: 1px solid #7e22ce66; }
+    .badge-warn   { background: #451a03; color: #fcd34d; border: 1px solid #d9770666; }
+    .stream-age {
+      font-size: 10px;
+      color: #64748b;
+      margin-left: auto;
+    }
+    .stream-url {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .stream-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stream-ref {
+      font-size: 10.5px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+    .mini-btns {
+      display: flex;
+      gap: 5px;
+    }
+    .mini-btn {
+      background: #272c36;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .mini-btn.play { background: #1d4ed8; color: #fff; font-weight: 600; }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .note {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .empty {
+      text-align: center;
+      color: #64748b;
+      padding: 16px 8px;
+      background: #1a1d24;
+      border-radius: 7px;
+      border: 1px dashed #2e3440;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #14161a;
+      border: 1px solid #272c36;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+    }
+    .history-info { min-width: 0; flex: 1; }
+    .history-title {
+      font-size: 12px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-meta { font-size: 10px; color: #64748b; }
+    .hidden-toggle {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      background: #14161a;
+      border: 1px dashed #2e3440;
+      border-radius: 6px;
+      color: #94a3b8;
+      font-size: 11px;
+      padding: 6px;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      min-height: 16px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span id="statusDot" class="dot"></span>
+      <span>Play in mpv <span style="font-size:10px;color:#60a5fa;">Android</span></span>
+    </div>
+    <div class="header-right">
+      <span id="siteSubBadge" class="sub-badge" style="display:none;">+ Site Sub</span>
+      <button id="historyBtn" type="button" class="tap-btn" style="padding:5px 8px;font-size:11px;">Recent</button>
+      <button id="settingsBtn" type="button" class="icon-btn" title="Settings">&#9881;</button>
+    </div>
+  </div>
+
+  <div id="historyPanel" class="panel">
+    <div class="picker-head">
+      <span>Recent videos (last 10)</span>
+      <button id="clearHistoryBtn" type="button" class="link-btn">Clear</button>
+    </div>
+    <div id="historyList" class="picker-list" style="margin-bottom:0;"></div>
+  </div>
+
+  <div id="settingsPanel" class="panel">
+    <div class="field">
+      <label for="subLangSel">Subtitle Language</label>
+      <select id="subLangSel" class="full">
+        <option value="dual">BN + EN (Bangla &amp; English)</option>
+        <option value="ben">BEN (Bangla)</option>
+        <option value="eng">ENG (English)</option>
+        <option value="hin">HIN (Hindi)</option>
+        <option value="spa">SPA (Spanish)</option>
+        <option value="ara">ARA (Arabic)</option>
+        <option value="jpn">JPN (Japanese)</option>
+        <option value="kor">KOR (Korean)</option>
+        <option value="fre">FRE (French)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="subdlKeyInput">SubDL API Key (optional, saved locally)</label>
+      <input type="password" id="subdlKeyInput" class="full" placeholder="Free key from subdl.com/panel/api" />
+    </div>
+    <label class="chk">
+      <input type="checkbox" id="autoPauseChk" checked />
+      Auto-pause browser video on launch
+    </label>
+    <div class="note">
+      Note: For strict Referer-locked sites, tap <b>Hdr</b> on a stream to copy the <code>mpv.conf</code> header lines into mpv-android/mpvKt.
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="titleInput">Title (search &amp; download subtitles)</label>
+    <div class="row">
+      <input type="text" id="titleInput" class="grow" placeholder="Movie or show name..." />
+      <input type="number" id="seasonInput" class="ep-input" min="0" max="99" placeholder="S" />
+      <input type="number" id="episodeInput" class="ep-input" min="0" max="999" placeholder="E" />
+      <button id="subsBtn" type="button" class="tap-btn">Subs</button>
+    </div>
+  </div>
+
+  <div id="pickerPanel" class="panel">
+    <div class="picker-head">
+      <span>1. Choose exact match</span>
+      <span id="pickerStatus" style="color:#64748b;"></span>
+    </div>
+    <div id="matchList" class="picker-list">
+      <div class="picker-msg">Searching...</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+      <button id="keywordSubBtn" type="button" class="link-btn">Search by name (rare)</button>
+    </div>
+    <div id="subSection" style="display:none;">
+      <div class="picker-head">
+        <span id="subSectionLabel">2. Tap subtitle to download</span>
+        <label class="chk" style="font-size:11px;">
+          <input type="checkbox" id="allLangChk" />
+          All langs
+        </label>
+      </div>
+      <div id="siteSubsInPicker"></div>
+      <div id="subPickList" class="picker-list" style="margin-bottom:0;"></div>
+    </div>
+  </div>
+
+  <div class="player-grid">
+    <button id="pMpvKt" type="button" class="player-pill active">mpvKt</button>
+    <button id="pMpv" type="button" class="player-pill">mpv</button>
+    <button id="pMx" type="button" class="player-pill">MX</button>
+    <button id="pAny" type="button" class="player-pill">Any</button>
+  </div>
+
+  <button id="playTopBtn" type="button" class="primary-btn" disabled>Waiting for video stream...</button>
+  <button id="playPageBtn" type="button" class="secondary-btn">&#9654; Open Page URL in Player</button>
+
+  <div class="list-title">
+    <span id="streamCountLbl">Detected streams (0)</span>
+    <div class="list-actions">
+      <div class="sort-toggle">
+        <button id="sortBestBtn" type="button" class="active">Best</button>
+        <button id="sortNewBtn" type="button">Newest</button>
+      </div>
+      <button id="clearStreamsBtn" type="button" class="link-btn">Clear</button>
+    </div>
+  </div>
+
+  <div id="streamList" class="stream-list">
+    <div class="empty">Tap <b>Play</b> on the video page to detect<br><code>.m3u8</code> / video streams automatically.</div>
+  </div>
+
+  <div id="statusLbl" class="status"></div>
+  <a id="intentLink" style="display:none;"></a>
+
+  <script src="popup.js"></script>
+</body>
+</html>

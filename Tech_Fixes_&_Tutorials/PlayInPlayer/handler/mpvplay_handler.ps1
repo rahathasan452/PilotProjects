@@ -48,6 +48,26 @@ function Find-Mpv {
     return $null
 }
 
+function Find-YtDlp {
+    foreach ($p in @(
+        "$env:LOCALAPPDATA\Microsoft\WinGet\Links\yt-dlp.exe",
+        "C:\Program Files\MPV Player\yt-dlp.exe",
+        "C:\Program Files\yt-dlp\yt-dlp.exe",
+        "C:\ProgramData\chocolatey\bin\yt-dlp.exe"
+    )) {
+        if (Test-Path $p) { return $p }
+    }
+    $cmd = Get-Command "yt-dlp" -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    $wingetPkg = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "yt-dlp.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($wingetPkg) { return $wingetPkg.FullName }
+    return $null
+}
+
+function Test-SocialPlatformUrl([string]$url) {
+    return ($url -match '(?i)^https?://(?:[^/]+\.)?(youtube\.com|youtu\.be|twitch\.tv|vimeo\.com|reddit\.com|facebook\.com|fb\.watch|x\.com|twitter\.com|tiktok\.com|dailymotion\.com|instagram\.com|bilibili\.com|kick\.com|rumble\.com|soundcloud\.com)(?:/|$)')
+}
+
 function Find-Streamlink {
     foreach ($p in @(
         "C:\Program Files\Streamlink\bin\streamlink.exe",
@@ -217,6 +237,8 @@ function Get-LangDisplayName([string]$lang3) {
     return ""
 }
 
+$script:YifyHtmlCache = @{}
+
 function Fetch-YifyAndYtsSubs([string]$imdbId, [string]$targetLang, [int]$maxCount) {
     $downloaded = New-Object System.Collections.Generic.List[string]
     $langName = Get-LangDisplayName $targetLang
@@ -230,8 +252,14 @@ function Fetch-YifyAndYtsSubs([string]$imdbId, [string]$targetLang, [int]$maxCou
     foreach ($src in $sources) {
         if ($downloaded.Count -ge $maxCount) { break }
         try {
-            Write-Log "Querying $($src.Name) ($targetLang): $($src.Page)"
-            $html = (Invoke-WebRequest -Uri $src.Page -UserAgent $DefaultUA -UseBasicParsing -TimeoutSec 8 -ErrorAction Stop).Content
+            if ($script:YifyHtmlCache.ContainsKey($src.Page)) {
+                Write-Log "Using cached $($src.Name) HTML ($targetLang): $($src.Page)"
+                $html = $script:YifyHtmlCache[$src.Page]
+            } else {
+                Write-Log "Querying $($src.Name) ($targetLang): $($src.Page)"
+                $html = (Invoke-WebRequest -Uri $src.Page -UserAgent $DefaultUA -UseBasicParsing -TimeoutSec 8 -ErrorAction Stop).Content
+                $script:YifyHtmlCache[$src.Page] = $html
+            }
             $rows = [regex]::Matches($html, '<tr[^>]*data-id="\d+"[^>]*>[\s\S]*?</tr>')
             $candidates = New-Object System.Collections.Generic.List[object]
             foreach ($r in $rows) {
@@ -522,6 +550,193 @@ function Escape-ArgValue([string]$val) {
     return ($val -replace '"', '\"')
 }
 
+function Send-MpvIpcCommand([string]$pipeName, [object[]]$cmdArray, [int]$timeoutMs = 1500) {
+    $pipe = $null
+    try {
+        $pipe = New-Object System.IO.Pipes.NamedPipeClientStream(".", $pipeName, [System.IO.Pipes.PipeDirection]::InOut)
+        $pipe.Connect($timeoutMs)
+
+        $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+        $json = (@{ command = $cmdArray } | ConvertTo-Json -Compress -Depth 4) + "`n"
+        $bytes = $utf8NoBom.GetBytes($json)
+        $pipe.Write($bytes, 0, $bytes.Length)
+        $pipe.Flush()
+
+        $reader = New-Object System.IO.StreamReader($pipe, $utf8NoBom, $false, 1024, $true)
+        $readTask = $reader.ReadLineAsync()
+        if ($readTask.Wait($timeoutMs)) {
+            $respLine = $readTask.Result
+            $reader.Dispose()
+            if ($respLine) {
+                return ($respLine | ConvertFrom-Json)
+            }
+        } else {
+            $reader.Dispose()
+        }
+    } catch {
+        return $null
+    } finally {
+        if ($pipe) {
+            try { $pipe.Dispose() } catch {}
+        }
+    }
+    return $null
+}
+
+function Inject-MpvSubtitles([System.Diagnostics.Process]$mpvProc, [string]$pipeName, [string[]]$subPaths) {
+    if (-not $subPaths -or $subPaths.Count -eq 0) { return }
+    Write-Log "Waiting for mpv IPC pipe '\\.\pipe\$pipeName' to inject $($subPaths.Count) subtitle(s)..."
+
+    $deadline = (Get-Date).AddSeconds(15)
+    $startWait = Get-Date
+    $ready = $false
+
+    while ((Get-Date) -lt $deadline) {
+        if ($mpvProc -and $mpvProc.HasExited) {
+            Write-Log "mpv exited before subtitles could be injected."
+            return
+        }
+        $tr = Send-MpvIpcCommand -pipeName $pipeName -cmdArray @("get_property", "track-list") -timeoutMs 800
+        if ($tr -and $tr.error -eq "success" -and $tr.data -and $tr.data.Count -gt 0) {
+            $ready = $true
+            break
+        }
+        if (((Get-Date) - $startWait).TotalSeconds -ge 3) {
+            $fn = Send-MpvIpcCommand -pipeName $pipeName -cmdArray @("get_property", "filename") -timeoutMs 800
+            if ($fn -and $fn.error -eq "success" -and $fn.data) {
+                $ready = $true
+                break
+            }
+        }
+        Start-Sleep -Milliseconds 250
+    }
+
+    if (-not $ready) {
+        Write-Log "WARNING: mpv IPC pipe did not become ready in time; skipping live sub-add."
+        return
+    }
+
+    $added = 0
+    for ($i = 0; $i -lt $subPaths.Count; $i++) {
+        if ($mpvProc -and $mpvProc.HasExited) { break }
+        $modeFlag = if ($i -eq 0) { "select" } else { "auto" }
+        $res = Send-MpvIpcCommand -pipeName $pipeName -cmdArray @("sub-add", $subPaths[$i], $modeFlag) -timeoutMs 1500
+        if ($res -and $res.error -eq "success") {
+            $added++
+            Write-Log "IPC sub-add ($modeFlag) OK: $($subPaths[$i])"
+        } else {
+            Write-Log "IPC sub-add ($modeFlag) failed: $($subPaths[$i])"
+        }
+    }
+
+    if ($added -gt 0) {
+        $toast = "Loaded $added subtitle(s) (press J to switch)"
+        [void](Send-MpvIpcCommand -pipeName $pipeName -cmdArray @("show-text", $toast, 3000) -timeoutMs 1000)
+    }
+}
+
+function Build-MpvArgs([string]$pipeName, [string]$videoUrl, [string]$mode, [int]$ytdlMaxH, [string]$referer, [string]$origin, [string]$subLang, [string]$slangValue, [string]$displayTitle, [string]$subUrl, [string[]]$subFiles) {
+    $mpvArgs = New-Object System.Collections.Generic.List[string]
+    $mpvArgs.Add("--force-window=yes")
+    $mpvArgs.Add("--keep-open=yes")
+    $mpvArgs.Add("--hwdec=auto-safe")
+    $mpvArgs.Add("--cache=yes")
+    $mpvArgs.Add("--demuxer-max-bytes=150MiB")
+    $mpvArgs.Add("--demuxer-max-back-bytes=50MiB")
+
+    if ($pipeName) {
+        $mpvArgs.Add("--input-ipc-server=\\.\pipe\$pipeName")
+    }
+
+    if ($mode -eq "page") {
+        $ytdlpPath = Find-YtDlp
+        $mpvArgs.Add("--ytdl=yes")
+        if ($ytdlpPath) {
+            $mpvArgs.Add("--script-opts=ytdl_hook-ytdl_path=`"$(Escape-ArgValue $ytdlpPath)`"")
+        } else {
+            Write-Log "WARNING: yt-dlp.exe not found; mpv will try its built-in hook."
+        }
+        $ytdlFmt = "bestvideo[height<=$ytdlMaxH]+bestaudio/best[height<=$ytdlMaxH]/best"
+        $mpvArgs.Add("--ytdl-format=`"$ytdlFmt`"")
+        $subLangsRaw = switch ($subLang) {
+            "dual" { "bn.*,en.*" }
+            "ben"  { "bn.*" }
+            "eng"  { "en.*" }
+            default { "$(Get-Lang2Code $subLang).*,en.*" }
+        }
+        $mpvArgs.Add("--ytdl-raw-options=write-subs=,write-auto-subs=,sub-langs=`"$subLangsRaw`"")
+    } else {
+        $mpvArgs.Add("--user-agent=`"$(Escape-ArgValue $DefaultUA)`"")
+        if ($referer) {
+            $mpvArgs.Add("--referrer=`"$(Escape-ArgValue $referer)`"")
+        }
+        if ($origin) {
+            $mpvArgs.Add("--http-header-fields=`"Origin: $(Escape-ArgValue $origin)`"")
+        }
+    }
+
+    $mpvArgs.Add("--alang=en,eng,english")
+    $mpvArgs.Add("--slang=$slangValue")
+    $mpvArgs.Add("--sub-font=`"Kalpurush`"")
+    $mpvArgs.Add("--sub-codepage=utf8")
+    $mpvArgs.Add("--sub-visibility=yes")
+    $mpvArgs.Add("--sub-auto=fuzzy")
+
+    if ($displayTitle) {
+        $mpvArgs.Add("--force-media-title=`"$(Escape-ArgValue $displayTitle)`"")
+    }
+
+    if ($subFiles) {
+        foreach ($sf in $subFiles) {
+            $mpvArgs.Add("--sub-file=`"$(Escape-ArgValue $sf)`"")
+        }
+    }
+    if ($subUrl) {
+        $mpvArgs.Add("--sub-file=`"$(Escape-ArgValue $subUrl)`"")
+    }
+
+    $mpvArgs.Add("`"$(Escape-ArgValue $videoUrl)`"")
+    return ($mpvArgs -join " ")
+}
+
+function Resolve-Subtitles {
+    $resFiles = New-Object System.Collections.Generic.List[string]
+    $resObj = $null
+    $resMode = "none"
+
+    if ($chosenSubUrl) {
+        $resMode = "chosenSubUrl"
+        Write-Log "Using chosenSubUrl override (skipping title & auto-search)."
+        $chosenFile = Join-Path $SubDir "sub_chosen.srt"
+        if (Download-SubtitleFile -url $chosenSubUrl -destPath $chosenFile) {
+            $resFiles.Add($chosenFile)
+        } else {
+            Write-Log "Download failed; falling back to direct URL."
+            $resFiles.Add($chosenSubUrl)
+        }
+        $resObj = [PSCustomObject]@{ Files = $resFiles; ImdbId = $(if ($imdbId) { $imdbId } else { $null }); Name = $null; Type = $imdbType }
+    } elseif ($autoSub -and $imdbId) {
+        $resMode = "imdbId"
+        Write-Log "Using exact IMDB ID override '$imdbId' [$imdbType] (skipping title search)."
+        $fetched = Fetch-SubsByImdbId -imdbId $imdbId -mediaType $imdbType -season $cleanTitle.Season -episode $cleanTitle.Episode -subLang $subLang -showName $cleanTitle.Query -subdlKey $subdlKey
+        foreach ($f in $fetched) {
+            $resFiles.Add($f)
+        }
+        $resObj = [PSCustomObject]@{ Files = $resFiles; ImdbId = $imdbId; Name = $null; Type = $imdbType }
+    } elseif ($isSocialPage) {
+        $resMode = "ytdl"
+        Write-Log "Social/platform page mode: skipping Cinemeta/OpenSubtitles; using yt-dlp site subtitles."
+    } elseif ($autoSub -and -not [string]::IsNullOrWhiteSpace($cleanTitle.Query)) {
+        $resMode = "auto"
+        $resObj = Fetch-AutoSubtitles -cleanTitle $cleanTitle -subLang $subLang -subdlKey $subdlKey
+        foreach ($f in $resObj.Files) {
+            $resFiles.Add($f)
+        }
+    }
+
+    return [PSCustomObject]@{ Files = $resFiles; Result = $resObj; Mode = $resMode }
+}
+
 # --- Start ---
 if (-not $DryRun) {
     try { Set-Content -Path $LogFile -Value "" -Encoding UTF8 } catch {}
@@ -568,49 +783,98 @@ $imdbId       = if ($payload.imdbId)       { "$($payload.imdbId)".Trim() } else 
 $imdbType     = if ($payload.imdbType)     { "$($payload.imdbType)".Trim().ToLower() } else { "movie" }
 $chosenSubUrl = if ($payload.chosenSubUrl) { "$($payload.chosenSubUrl)".Trim() } else { "" }
 $subdlKey     = if ($payload.subdlKey)     { "$($payload.subdlKey)".Trim() } else { "" } # NEVER log this
+$mode         = if ($payload.mode)         { "$($payload.mode)".Trim().ToLower() } else { "stream" }
+$action       = if ($payload.action)       { "$($payload.action)".Trim().ToLower() } else { "new" }
+if ($action -notin @("new", "replace", "queue")) { $action = "new" }
+$ytdlMaxH     = if ($null -ne $payload.ytdlMaxHeight -and "$($payload.ytdlMaxHeight)" -match '^\d+$') { [int]$payload.ytdlMaxHeight } else { 1080 }
+if ($ytdlMaxH -lt 240 -or $ytdlMaxH -gt 4320) { $ytdlMaxH = 1080 }
 
 $cleanTitle = Clean-MediaTitle -rawTitle $rawTitle -seasonIn $payload.season -episodeIn $payload.episode
 
 Write-Log "Decoded URL: $videoUrl"
-Write-Log "Referer: $referer | Origin: $origin"
+Write-Log "Mode: $mode | Action: $action | MaxH: $ytdlMaxH | Referer: $referer | Origin: $origin"
 Write-Log "Player: $player | AutoSub: $autoSub | Lang: $subLang | SubDL key present: $([bool]$subdlKey)"
 Write-Log "Cleaned Title: '$($cleanTitle.Query)' | Year: $($cleanTitle.Year) | S$($cleanTitle.Season)E$($cleanTitle.Episode)"
 if ($imdbId)       { Write-Log "Override IMDB: $imdbId ($imdbType)" }
 if ($chosenSubUrl) { Write-Log "Override chosenSubUrl: $chosenSubUrl" }
 if ($subUrl)       { Write-Log "Captured Site Sub URL: $subUrl" }
 
-$subFiles = New-Object System.Collections.Generic.List[string]
-$subResult = $null
-$subMode = "none"
+$isSocialPage = ($mode -eq "page") -and (Test-SocialPlatformUrl $videoUrl)
+$slangValue = Map-Slang $subLang
 
-if ($chosenSubUrl) {
-    $subMode = "chosenSubUrl"
-    Write-Log "Using chosenSubUrl override (skipping title & auto-search)."
-    $chosenFile = Join-Path $SubDir "sub_chosen.srt"
-    if (Download-SubtitleFile -url $chosenSubUrl -destPath $chosenFile) {
-        $subFiles.Add($chosenFile)
-    } else {
-        Write-Log "Download failed; falling back to direct URL."
-        $subFiles.Add($chosenSubUrl)
+# --- Instant-Launch / Reuse / Queue Path for mpv ---
+if ($player -ne "potplayer" -and -not $DryRun) {
+    $mpvPath = Find-Mpv
+    if (-not $mpvPath) {
+        Write-Log "ERROR: mpv.exe not found."
+        exit 1
     }
-    $subResult = [PSCustomObject]@{ Files = $subFiles; ImdbId = $(if ($imdbId) { $imdbId } else { $null }); Name = $null; Type = $imdbType }
-} elseif ($autoSub -and $imdbId) {
-    $subMode = "imdbId"
-    Write-Log "Using exact IMDB ID override '$imdbId' [$imdbType] (skipping title search)."
-    $fetched = Fetch-SubsByImdbId -imdbId $imdbId -mediaType $imdbType -season $cleanTitle.Season -episode $cleanTitle.Episode -subLang $subLang -showName $cleanTitle.Query -subdlKey $subdlKey
-    foreach ($f in $fetched) {
-        $subFiles.Add($f)
+
+    $mainPipe = "mpvplay_main"
+    $existingResp = Send-MpvIpcCommand -pipeName $mainPipe -cmdArray @("get_property", "pid") -timeoutMs 200
+    $mainAlive = ($existingResp -and $existingResp.error -eq "success")
+    $initialTitle = if ($cleanTitle.Query) { $cleanTitle.Query } else { $rawTitle }
+
+    if ($mainAlive -and ($action -eq "replace" -or $action -eq "queue")) {
+        $optParts = New-Object System.Collections.Generic.List[string]
+        if ($initialTitle) {
+            $safeTitle = $initialTitle -replace ',', ' '
+            $optParts.Add("force-media-title=$safeTitle")
+        }
+        if ($mode -ne "page") {
+            if ($referer) { $optParts.Add("referrer=$referer") }
+            if ($origin)  { $optParts.Add("http-header-fields=Origin: $origin") }
+        }
+        $fileOpts = $optParts -join ","
+        $loadFlag = if ($action -eq "queue") { "append-play" } else { "replace" }
+
+        $cmdArr = if ($fileOpts) {
+            @("loadfile", $videoUrl, $loadFlag, -1, $fileOpts)
+        } else {
+            @("loadfile", $videoUrl, $loadFlag)
+        }
+        $loadRes = Send-MpvIpcCommand -pipeName $mainPipe -cmdArray $cmdArr -timeoutMs 2000
+        if ($loadRes -and $loadRes.error -eq "success") {
+            $toast = if ($action -eq "queue") { "Queued: $initialTitle" } else { "Playing: $initialTitle" }
+            [void](Send-MpvIpcCommand -pipeName $mainPipe -cmdArray @("show-text", $toast, 2500) -timeoutMs 800)
+            Write-Log "Sent '$loadFlag' to existing mpv on $mainPipe OK."
+
+            if ($action -eq "replace") {
+                $resolved = Resolve-Subtitles
+                if ($resolved.Files -and $resolved.Files.Count -gt 0) {
+                    Inject-MpvSubtitles -mpvProc $null -pipeName $mainPipe -subPaths $resolved.Files.ToArray()
+                }
+            }
+            exit 0
+        }
+        Write-Log "Existing mpv did not accept '$loadFlag'; launching new window."
     }
-    $subResult = [PSCustomObject]@{ Files = $subFiles; ImdbId = $imdbId; Name = $null; Type = $imdbType }
-} elseif ($autoSub -and -not [string]::IsNullOrWhiteSpace($cleanTitle.Query)) {
-    $subMode = "auto"
-    $subResult = Fetch-AutoSubtitles -cleanTitle $cleanTitle -subLang $subLang -subdlKey $subdlKey
-    foreach ($f in $subResult.Files) {
-        $subFiles.Add($f)
+
+    $pipeName = if (-not $mainAlive) { $mainPipe } else { "mpvplay_${PID}_$([guid]::NewGuid().ToString('N').Substring(0, 8))" }
+    $argString = Build-MpvArgs -pipeName $pipeName -videoUrl $videoUrl -mode $mode -ytdlMaxH $ytdlMaxH -referer $referer -origin $origin -subLang $subLang -slangValue $slangValue -displayTitle $initialTitle -subUrl $subUrl -subFiles @()
+    Write-Log "Instant-launching mpv ($pipeName): `"$mpvPath`" $argString"
+
+    try {
+        $mpvProc = Start-Process -FilePath $mpvPath -ArgumentList $argString -PassThru
+        Write-Log "Launched mpv PID $($mpvProc.Id) immediately."
+    } catch {
+        Write-Log "ERROR launching mpv: $($_.Exception.Message)"
+        exit 1
     }
+
+    # Resolve & download subtitles while mpv is already opening and playing
+    $resolved = Resolve-Subtitles
+    if ($resolved.Files -and $resolved.Files.Count -gt 0) {
+        Inject-MpvSubtitles -mpvProc $mpvProc -pipeName $pipeName -subPaths $resolved.Files.ToArray()
+    }
+    exit 0
 }
 
-$slangValue = Map-Slang $subLang
+# --- Standard Path (PotPlayer direct, or -DryRun) ---
+$resolved = Resolve-Subtitles
+$subFiles = $resolved.Files
+$subResult = $resolved.Result
+$subMode = $resolved.Mode
 
 if ($player -eq "potplayer") {
     if (-not (Test-Path $PotPlayerPath)) {
@@ -618,14 +882,32 @@ if ($player -eq "potplayer") {
         exit 1
     }
 
+    $targetPotUrl = $videoUrl
+    if ($mode -eq "page") {
+        $ytdlpPath = Find-YtDlp
+        if ($ytdlpPath) {
+            try {
+                Write-Log "Resolving direct URL for PotPlayer via yt-dlp (max ${ytdlMaxH}p)..."
+                $fmt = "best[height<=$ytdlMaxH][ext=mp4]/best[height<=$ytdlMaxH]/best"
+                $resolvedUrl = (& $ytdlpPath --no-playlist -f $fmt -g "$videoUrl" 2>$null | Select-Object -First 1)
+                if ($resolvedUrl -and "$resolvedUrl" -match '^https?://') {
+                    $targetPotUrl = "$resolvedUrl".Trim()
+                    Write-Log "yt-dlp resolved PotPlayer URL."
+                }
+            } catch {
+                Write-Log "yt-dlp resolve failed for PotPlayer: $($_.Exception.Message)"
+            }
+        }
+    }
+
     $potArgs = New-Object System.Collections.Generic.List[string]
-    $potArgs.Add("`"$(Escape-ArgValue $videoUrl)`"")
+    $potArgs.Add("`"$(Escape-ArgValue $targetPotUrl)`"")
     $potArgs.Add("/user_agent=`"$(Escape-ArgValue $DefaultUA)`"")
 
-    if ($referer) {
+    if ($referer -and $mode -ne "page") {
         $potArgs.Add("/referer=`"$(Escape-ArgValue $referer)`"")
     }
-    if ($origin) {
+    if ($origin -and $mode -ne "page") {
         $potArgs.Add("/headers=`"Origin: $(Escape-ArgValue $origin)`"")
     }
 
@@ -638,7 +920,7 @@ if ($player -eq "potplayer") {
     Write-Log "Final PotPlayer command (direct): `"$PotPlayerPath`" $potArgString"
 
     if ($DryRun) {
-        Write-Output "DRYRUN OK | Player: potplayer (direct) | Sub passed: $([bool]$potSub) | Total subs downloaded: $($subFiles.Count)"
+        Write-Output "DRYRUN OK | Mode: $mode | Player: potplayer (direct) | Sub passed: $([bool]$potSub) | Total subs downloaded: $($subFiles.Count)"
         exit 0
     }
 
@@ -652,62 +934,17 @@ if ($player -eq "potplayer") {
     exit 0
 }
 
-# Default: mpv
+# DryRun output for mpv
 $mpvPath = Find-Mpv
 if (-not $mpvPath) {
     Write-Log "ERROR: mpv.exe not found."
     exit 1
 }
 
-$mpvArgs = New-Object System.Collections.Generic.List[string]
-$mpvArgs.Add("--force-window=yes")
-$mpvArgs.Add("--keep-open=yes")
-$mpvArgs.Add("--hwdec=auto-safe")
-$mpvArgs.Add("--cache=yes")
-$mpvArgs.Add("--demuxer-max-bytes=150MiB")
-$mpvArgs.Add("--demuxer-max-back-bytes=50MiB")
-$mpvArgs.Add("--user-agent=`"$(Escape-ArgValue $DefaultUA)`"")
-
-if ($referer) {
-    $mpvArgs.Add("--referrer=`"$(Escape-ArgValue $referer)`"")
-}
-if ($origin) {
-    $mpvArgs.Add("--http-header-fields=`"Origin: $(Escape-ArgValue $origin)`"")
-}
-
-$mpvArgs.Add("--alang=en,eng,english")
-$mpvArgs.Add("--slang=$slangValue")
-$mpvArgs.Add("--sub-font=`"Kalpurush`"")
-$mpvArgs.Add("--sub-codepage=utf8")
-$mpvArgs.Add("--sub-visibility=yes")
-$mpvArgs.Add("--sub-auto=fuzzy")
-
+$pipeName = "mpvplay_$PID_$([guid]::NewGuid().ToString('N').Substring(0, 8))"
 $displayTitle = if ($subResult -and $subResult.Name) { $subResult.Name } elseif ($cleanTitle.Query) { $cleanTitle.Query } else { $rawTitle }
-if ($displayTitle) {
-    $mpvArgs.Add("--force-media-title=`"$(Escape-ArgValue $displayTitle)`"")
-}
-
-foreach ($sf in $subFiles) {
-    $mpvArgs.Add("--sub-file=`"$(Escape-ArgValue $sf)`"")
-}
-if ($subUrl) {
-    $mpvArgs.Add("--sub-file=`"$(Escape-ArgValue $subUrl)`"")
-}
-
-$mpvArgs.Add("`"$(Escape-ArgValue $videoUrl)`"")
-
-$argString = $mpvArgs -join " "
+$argString = Build-MpvArgs -pipeName $pipeName -videoUrl $videoUrl -mode $mode -ytdlMaxH $ytdlMaxH -referer $referer -origin $origin -subLang $subLang -slangValue $slangValue -displayTitle $displayTitle -subUrl $subUrl -subFiles $subFiles.ToArray()
 Write-Log "Final mpv command: `"$mpvPath`" $argString"
 
-if ($DryRun) {
-    Write-Output "DRYRUN OK | Mode: $subMode | Lang: $subLang | IMDB: $($subResult.ImdbId) | Subs downloaded: $($subFiles.Count)"
-    exit 0
-}
-
-try {
-    Start-Process -FilePath $mpvPath -ArgumentList $argString | Out-Null
-    Write-Log "Launched mpv successfully."
-} catch {
-    Write-Log "ERROR launching mpv: $($_.Exception.Message)"
-    exit 1
-}
+Write-Output "DRYRUN OK | Action: $action | Mode: $subMode | Lang: $subLang | IMDB: $($subResult.ImdbId) | Subs downloaded: $($subFiles.Count)"
+exit 0

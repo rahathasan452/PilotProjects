@@ -7,8 +7,17 @@
     "webRequest",
     "tabs",
     "storage",
-    "scripting"
+    "scripting",
+    "contextMenus"
   ],
+  "commands": {
+    "quick-play-mpv": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Pause browser video and play instantly in mpv"
+    }
+  },
   "host_permissions": [
     "<all_urls>"
   ],

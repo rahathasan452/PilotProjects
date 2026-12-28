@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>EEE Engineering &amp; BD Power Sector Prep</title>
+    <dateCreated>Sun, 27 Dec 2026 10:35:37 GMT</dateCreated>
+    <dateModified>Sun, 27 Dec 2026 10:35:37 GMT</dateModified>
+    <docs>http://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline text="BD Power Sector News, Utilities &amp; Recruitment" title="BD Power Sector News, Utilities &amp; Recruitment">
+      <outline type="rss" text="Energy Bangla" title="Energy Bangla" xmlUrl="https://energybangla.com/feed/" htmlUrl="https://energybangla.com" />
+      <outline type="rss" text="The Business Standard - Energy (via Google News)" title="The Business Standard - Energy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Atbsnews.net%20energy%20OR%20power%20OR%20electricity%20OR%20BPDB%20OR%20PGCB&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.tbsnews.net/energy" />
+      <outline type="rss" text="The Daily Star - Business &amp; Energy" title="The Daily Star - Business &amp; Energy" xmlUrl="https://www.thedailystar.net/taxonomy/term/2/rss.xml" htmlUrl="https://www.thedailystar.net/business" />
+      <outline type="rss" text="The Daily Star - Power &amp; Energy (via Google News)" title="The Daily Star - Power &amp; Energy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Athedailystar.net%20power%20OR%20electricity%20OR%20BPDB%20OR%20PGCB%20OR%20DESCO%20OR%20DPDC&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.thedailystar.net" />
+      <outline type="rss" text="BD Power Utilities: BPDB/PGCB/DESCO/DPDC/NESCO/WZPDCL/BREB (Google News)" title="BD Power Utilities: BPDB/PGCB/DESCO/DPDC/NESCO/WZPDCL/BREB (Google News)" xmlUrl="https://news.google.com/rss/search?q=BPDB%20OR%20PGCB%20OR%20DESCO%20OR%20DPDC%20OR%20NESCO%20OR%20WZPDCL%20OR%20BREB&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="BD Power Generation &amp; Mega Projects (Google News)" title="BD Power Generation &amp; Mega Projects (Google News)" xmlUrl="https://news.google.com/rss/search?q=EGCB%20OR%20NWPGCL%20OR%20APSCL%20OR%20RPCL%20OR%20Rooppur%20OR%20Payra%20OR%20Matarbari%20OR%20Rampal%20power&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="BD Power Sector AE/SAE Recruitment Alerts (Google News)" title="BD Power Sector AE/SAE Recruitment Alerts (Google News)" xmlUrl="https://news.google.com/rss/search?q=(PGCB%20OR%20BPDB%20OR%20DESCO%20OR%20DPDC%20OR%20NESCO%20OR%20EGCB%20OR%20NWPGCL%20OR%20APSCL%20OR%20BREB%20OR%20WZPDCL)%20(%22Assistant%20Engineer%22%20OR%20recruitment%20OR%20circular%20OR%20job)&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="BD Renewable Energy, Solar &amp; BERC/SREDA (Google News)" title="BD Renewable Energy, Solar &amp; BERC/SREDA (Google News)" xmlUrl="https://news.google.com/rss/search?q=SREDA%20OR%20BERC%20OR%20%22renewable%20energy%22%20OR%20%22solar%22%20Bangladesh%20power&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="বাংলাদেশ বিদ্যুৎ ও জ্বালানি খবর (Google News BN)" title="বাংলাদেশ বিদ্যুৎ ও জ্বালানি খবর (Google News BN)" xmlUrl="https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A7%8E%20OR%20%E0%A6%AA%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%AC%E0%A6%BF%20OR%20%E0%A6%AA%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A6%BF%E0%A6%AC%E0%A6%BF%20OR%20%E0%A6%A1%E0%A7%87%E0%A6%B8%E0%A6%95%E0%A7%8B%20OR%20%E0%A6%A1%E0%A6%BF%E0%A6%AA%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%B8%E0%A6%BF%20OR%20%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%AA%E0%A7%81%E0%A6%B0&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="PGCB, Petrobangla &amp; Gas/LNG Sector BD (Google News)" title="PGCB, Petrobangla &amp; Gas/LNG Sector BD (Google News)" xmlUrl="https://news.google.com/rss/search?q=Petrobangla%20OR%20%22Bangladesh%20power%22%20LNG%20OR%20transmission%20OR%20substation%20OR%20grid&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Power Division &amp; MoPEMR Updates (Google News)" title="Power Division &amp; MoPEMR Updates (Google News)" xmlUrl="https://news.google.com/rss/search?q=%22Power%20Division%22%20OR%20MoPEMR%20OR%20%22power%20sector%22%20Bangladesh&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="The Business Standard - All News" title="The Business Standard - All News" xmlUrl="https://www.tbsnews.net/rss.xml" htmlUrl="https://www.tbsnews.net" />
+    </outline>
+    <outline text="Power Systems, High Voltage, Transmission &amp; Grid" title="Power Systems, High Voltage, Transmission &amp; Grid">
+      <outline type="rss" text="Electrical Engineering Portal (EEP)" title="Electrical Engineering Portal (EEP)" xmlUrl="https://electrical-engineering-portal.com/feed" htmlUrl="https://electrical-engineering-portal.com" />
+      <outline type="rss" text="POWER Magazine" title="POWER Magazine" xmlUrl="https://www.powermag.com/feed/" htmlUrl="https://www.powermag.com" />
+      <outline type="rss" text="Utility Dive" title="Utility Dive" xmlUrl="https://www.utilitydive.com/feeds/news/" htmlUrl="https://www.utilitydive.com" />
+      <outline type="rss" text="IEEE Spectrum - Energy" title="IEEE Spectrum - Energy" xmlUrl="https://spectrum.ieee.org/feeds/topic/energy.rss" htmlUrl="https://spectrum.ieee.org/topic/energy/" />
+      <outline type="rss" text="Transformer Technology" title="Transformer Technology" xmlUrl="https://transformer-technology.com/feed/" htmlUrl="https://www.transformer-technology.com" />
+      <outline type="rss" text="Substation &amp; Protection / Relays (Google News)" title="Substation &amp; Protection / Relays (Google News)" xmlUrl="https://news.google.com/rss/search?q=%22smart%20grid%22%20OR%20HVDC%20OR%20switchgear%20OR%20transformer%20%22power%20system%22&amp;hl=en&amp;gl=US&amp;ceid=US:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Electrical Technology (Power &amp; Circuits)" title="Electrical Technology (Power &amp; Circuits)" xmlUrl="https://www.electricaltechnology.org/feed" htmlUrl="https://www.electricaltechnology.org" />
+      <outline type="rss" text="U.S. Department of Energy (DOE)" title="U.S. Department of Energy (DOE)" xmlUrl="https://www.energy.gov/rss.xml" htmlUrl="https://www.energy.gov" />
+      <outline type="rss" text="ScienceDaily - Electricity &amp; Power" title="ScienceDaily - Electricity &amp; Power" xmlUrl="https://www.sciencedaily.com/rss/matter_energy/electricity.xml" htmlUrl="https://www.sciencedaily.com/news/matter_energy/electricity/" />
+      <outline type="rss" text="ScienceDaily - Engineering News" title="ScienceDaily - Engineering News" xmlUrl="https://www.sciencedaily.com/rss/matter_energy/engineering.xml" htmlUrl="https://www.sciencedaily.com/news/matter_energy/engineering/" />
+      <outline type="rss" text="T&amp;D World (via Google News)" title="T&amp;D World (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Atdworld.com&amp;hl=en-US&amp;gl=US&amp;ceid=US:en" htmlUrl="https://www.tdworld.com" />
+    </outline>
+    <outline text="Renewable Energy, Solar, EV &amp; Energy Storage" title="Renewable Energy, Solar, EV &amp; Energy Storage">
+      <outline type="rss" text="pv magazine International" title="pv magazine International" xmlUrl="https://www.pv-magazine.com/feed/" htmlUrl="https://www.pv-magazine.com" />
+      <outline type="rss" text="PV Tech" title="PV Tech" xmlUrl="https://www.pv-tech.org/feed/" htmlUrl="https://www.pv-tech.org" />
+      <outline type="rss" text="CleanTechnica" title="CleanTechnica" xmlUrl="https://cleantechnica.com/feed/" htmlUrl="https://cleantechnica.com" />
+      <outline type="rss" text="Energy Storage News" title="Energy Storage News" xmlUrl="https://www.energy-storage.news/feed/" htmlUrl="https://www.energy-storage.news" />
+      <outline type="rss" text="Canary Media" title="Canary Media" xmlUrl="https://www.canarymedia.com/rss.rss" htmlUrl="https://www.canarymedia.com" />
+      <outline type="rss" text="Electrek" title="Electrek" xmlUrl="https://electrek.co/feed/" htmlUrl="https://electrek.co" />
+      <outline type="rss" text="Solar Power World" title="Solar Power World" xmlUrl="https://www.solarpowerworldonline.com/feed/" htmlUrl="https://www.solarpowerworldonline.com" />
+      <outline type="rss" text="RenewEconomy" title="RenewEconomy" xmlUrl="https://reneweconomy.com.au/feed/" htmlUrl="https://reneweconomy.com.au" />
+      <outline type="rss" text="Phys.org - Energy &amp; Green Tech" title="Phys.org - Energy &amp; Green Tech" xmlUrl="https://phys.org/rss-feed/technology-news/energy-green-tech/" htmlUrl="https://phys.org/technology-news/energy-green-tech/" />
+      <outline type="rss" text="ScienceDaily - Solar Energy" title="ScienceDaily - Solar Energy" xmlUrl="https://www.sciencedaily.com/rss/matter_energy/solar_energy.xml" htmlUrl="https://www.sciencedaily.com/news/matter_energy/solar_energy/" />
+    </outline>
+    <outline text="Core EEE, Circuits, Analog/Digital &amp; Semiconductors" title="Core EEE, Circuits, Analog/Digital &amp; Semiconductors">
+      <outline type="rss" text="IEEE Spectrum" title="IEEE Spectrum" xmlUrl="https://spectrum.ieee.org/feeds/feed.rss" htmlUrl="https://spectrum.ieee.org" />
+      <outline type="rss" text="EDN Network" title="EDN Network" xmlUrl="https://www.edn.com/feed/" htmlUrl="https://www.edn.com" />
+      <outline type="rss" text="EE Times" title="EE Times" xmlUrl="https://www.eetimes.com/feed/" htmlUrl="https://www.eetimes.com" />
+      <outline type="rss" text="Electronics Weekly" title="Electronics Weekly" xmlUrl="https://www.electronicsweekly.com/feed/" htmlUrl="https://www.electronicsweekly.com" />
+      <outline type="rss" text="Semiconductor Engineering" title="Semiconductor Engineering" xmlUrl="https://semiengineering.com/feed/" htmlUrl="https://semiengineering.com" />
+      <outline type="rss" text="Power Electronics News" title="Power Electronics News" xmlUrl="https://www.powerelectronicsnews.com/feed/" htmlUrl="https://www.powerelectronicsnews.com" />
+      <outline type="rss" text="EE Power" title="EE Power" xmlUrl="https://eepower.com/rss/" htmlUrl="https://eepower.com" />
+      <outline type="rss" text="Tech Xplore (Engineering &amp; Tech)" title="Tech Xplore (Engineering &amp; Tech)" xmlUrl="https://techxplore.com/rss-feed/" htmlUrl="https://techxplore.com" />
+      <outline type="rss" text="All About Circuits (via Google News)" title="All About Circuits (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Aallaboutcircuits.com&amp;hl=en-US&amp;gl=US&amp;ceid=US:en" htmlUrl="https://www.allaboutcircuits.com" />
+      <outline type="rss" text="Electronics-Lab (via Google News)" title="Electronics-Lab (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Aelectronics-lab.com&amp;hl=en-US&amp;gl=US&amp;ceid=US:en" htmlUrl="https://www.electronics-lab.com" />
+    </outline>
+    <outline text="Embedded Systems, PLC, Automation &amp; Control" title="Embedded Systems, PLC, Automation &amp; Control">
+      <outline type="rss" text="EEVblog" title="EEVblog" xmlUrl="https://www.eevblog.com/feed/" htmlUrl="https://www.eevblog.com" />
+      <outline type="rss" text="Embedded.com" title="Embedded.com" xmlUrl="https://www.embedded.com/feed/" htmlUrl="https://www.embedded.com" />
+      <outline type="rss" text="Embedded Artistry" title="Embedded Artistry" xmlUrl="https://embeddedartistry.com/feed/" htmlUrl="https://embeddedartistry.com" />
+      <outline type="rss" text="Memfault Interrupt" title="Memfault Interrupt" xmlUrl="https://interrupt.nordicsemi.com/feed.xml" htmlUrl="https://interrupt.memfault.com" />
+      <outline type="rss" text="CNX Software" title="CNX Software" xmlUrl="https://www.cnx-software.com/feed/" htmlUrl="https://www.cnx-software.com" />
+      <outline type="rss" text="Hackaday" title="Hackaday" xmlUrl="https://hackaday.com/feed/" htmlUrl="https://hackaday.com" />
+      <outline type="rss" text="RealPars (PLC &amp; Industrial Automation)" title="RealPars (PLC &amp; Industrial Automation)" xmlUrl="https://www.realpars.com/blog/rss.xml" htmlUrl="https://www.realpars.com/blog" />
+    </outline>
+  </body>
+</opml>

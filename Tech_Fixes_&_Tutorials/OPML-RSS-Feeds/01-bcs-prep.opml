@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>BCS Prep &amp; BD Govt Jobs</title>
+    <dateCreated>Sun, 27 Dec 2026 10:35:37 GMT</dateCreated>
+    <dateModified>Sun, 27 Dec 2026 10:35:37 GMT</dateModified>
+    <docs>http://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline text="BCS, BPSC &amp; Govt Job Alerts (BD)" title="BCS, BPSC &amp; Govt Job Alerts (BD)">
+      <outline type="rss" text="BPSC &amp; BCS Circulars (via Google News EN)" title="BPSC &amp; BCS Circulars (via Google News EN)" xmlUrl="https://news.google.com/rss/search?q=BPSC%20OR%20%22BCS%22%20exam%20circular%20Bangladesh&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="বিসিএস ও পিএসসি চাকরি আপডেট (via Google News BN)" title="বিসিএস ও পিএসসি চাকরি আপডেট (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A6%BF%E0%A6%8F%E0%A6%B8%20OR%20%E0%A6%AA%E0%A6%BF%E0%A6%8F%E0%A6%B8%E0%A6%B8%E0%A6%BF%20%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Bangladesh Bank &amp; Govt Bank Jobs (via Google News EN)" title="Bangladesh Bank &amp; Govt Bank Jobs (via Google News EN)" xmlUrl="https://news.google.com/rss/search?q=%22Bangladesh%20Bank%22%20OR%20%22Bankers%20Selection%20Committee%22%20job%20circular&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="BD Govt Job Circulars (via Google News EN)" title="BD Govt Job Circulars (via Google News EN)" xmlUrl="https://news.google.com/rss/search?q=Bangladesh%20%22government%20job%22%20OR%20%22govt%20job%22%20circular&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="সরকারি চাকরি ও নিয়োগ বিজ্ঞপ্তি (via Google News BN)" title="সরকারি চাকরি ও নিয়োগ বিজ্ঞপ্তি (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=%22%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BF%22%20OR%20%22%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%8B%E0%A6%97%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF%22%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="Prothom Alo Chakri (via Google News BN)" title="Prothom Alo Chakri (via Google News BN)" xmlUrl="https://news.google.com/rss/search?q=site%3Aprothomalo.com%2Fchakri&amp;hl=bn&amp;gl=BD&amp;ceid=BD:bn" htmlUrl="https://www.prothomalo.com/chakri" />
+      <outline type="rss" text="The Daily Star Campus &amp; Education" title="The Daily Star Campus &amp; Education" xmlUrl="https://www.thedailystar.net/taxonomy/term/607381/rss.xml" htmlUrl="https://www.thedailystar.net/campus" />
+      <outline type="rss" text="The Daily Star Youth" title="The Daily Star Youth" xmlUrl="https://www.thedailystar.net/taxonomy/term/283197/rss.xml" htmlUrl="https://www.thedailystar.net/youth" />
+      <outline type="rss" text="BD Education &amp; Public Exams (via Google News EN)" title="BD Education &amp; Public Exams (via Google News EN)" xmlUrl="https://news.google.com/rss/search?q=Bangladesh%20BPSC%20OR%20NTRCA%20OR%20primary%20teacher%20recruitment&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+    </outline>
+    <outline text="Bangladesh Current Affairs &amp; Governance" title="Bangladesh Current Affairs &amp; Governance">
+      <outline type="rss" text="The Daily Star - Frontpage" title="The Daily Star - Frontpage" xmlUrl="https://www.thedailystar.net/taxonomy/term/107/rss.xml" htmlUrl="https://www.thedailystar.net" />
+      <outline type="rss" text="The Daily Star - Bangladesh" title="The Daily Star - Bangladesh" xmlUrl="https://www.thedailystar.net/taxonomy/term/283517/rss.xml" htmlUrl="https://www.thedailystar.net/news/bangladesh" />
+      <outline type="rss" text="Prothom Alo (Bangla)" title="Prothom Alo (Bangla)" xmlUrl="https://www.prothomalo.com/stories.rss" htmlUrl="https://www.prothomalo.com" />
+      <outline type="rss" text="The Business Standard - Top News" title="The Business Standard - Top News" xmlUrl="https://www.tbsnews.net/top-news/rss.xml" htmlUrl="https://www.tbsnews.net" />
+      <outline type="rss" text="BBC Bangla" title="BBC Bangla" xmlUrl="https://feeds.bbci.co.uk/bengali/rss.xml" htmlUrl="https://www.bbc.com/bengali" />
+      <outline type="rss" text="DW Bangla" title="DW Bangla" xmlUrl="https://rss.dw.com/rdf/rss-ben-all" htmlUrl="https://www.dw.com/bn" />
+      <outline type="rss" text="Bangladesh Constitution, Law &amp; Policy (via Google News)" title="Bangladesh Constitution, Law &amp; Policy (via Google News)" xmlUrl="https://news.google.com/rss/search?q=Bangladesh%20parliament%20OR%20constitution%20OR%20supreme%20court%20OR%20policy%20reform&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+      <outline type="rss" text="The Financial Express BD (via Google News)" title="The Financial Express BD (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Athefinancialexpress.com.bd&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://thefinancialexpress.com.bd" />
+      <outline type="rss" text="bdnews24.com English (via Google News)" title="bdnews24.com English (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Abdnews24.com&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://bdnews24.com" />
+      <outline type="rss" text="New Age Bangladesh (via Google News)" title="New Age Bangladesh (via Google News)" xmlUrl="https://news.google.com/rss/search?q=site%3Anewagebd.net&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://www.newagebd.net" />
+    </outline>
+    <outline text="Editorials, Opinion &amp; Written Essay Prep" title="Editorials, Opinion &amp; Written Essay Prep">
+      <outline type="rss" text="The Daily Star - Opinion" title="The Daily Star - Opinion" xmlUrl="https://www.thedailystar.net/taxonomy/term/4/rss.xml" htmlUrl="https://www.thedailystar.net/opinion" />
+      <outline type="rss" text="The Business Standard - Thoughts" title="The Business Standard - Thoughts" xmlUrl="https://www.tbsnews.net/thoughts/rss.xml" htmlUrl="https://www.tbsnews.net/thoughts" />
+      <outline type="rss" text="The Conversation (Global)" title="The Conversation (Global)" xmlUrl="https://theconversation.com/global/articles.atom" htmlUrl="https://theconversation.com/global" />
+      <outline type="rss" text="Project Syndicate" title="Project Syndicate" xmlUrl="https://www.project-syndicate.org/rss" htmlUrl="https://www.project-syndicate.org" />
+      <outline type="rss" text="The Diplomat" title="The Diplomat" xmlUrl="https://thediplomat.com/feed/" htmlUrl="https://thediplomat.com" />
+      <outline type="rss" text="Asterisk Magazine" title="Asterisk Magazine" xmlUrl="https://asteriskmag.com/feed" htmlUrl="https://asteriskmag.com" />
+      <outline type="rss" text="Works in Progress" title="Works in Progress" xmlUrl="https://www.worksinprogress.news/feed" htmlUrl="https://worksinprogress.co" />
+      <outline type="rss" text="Marginal Revolution (Economics)" title="Marginal Revolution (Economics)" xmlUrl="https://marginalrevolution.com/feed" htmlUrl="https://marginalrevolution.com" />
+      <outline type="rss" text="Noahpinion (Global Economics &amp; Policy)" title="Noahpinion (Global Economics &amp; Policy)" xmlUrl="https://www.noahpinion.blog/feed" htmlUrl="https://www.noahpinion.blog" />
+    </outline>
+    <outline text="International Affairs, Diplomacy &amp; Geopolitics" title="International Affairs, Diplomacy &amp; Geopolitics">
+      <outline type="rss" text="BBC News - World" title="BBC News - World" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" htmlUrl="https://www.bbc.com/news/world" />
+      <outline type="rss" text="Al Jazeera - All News" title="Al Jazeera - All News" xmlUrl="https://www.aljazeera.com/xml/rss/all.xml" htmlUrl="https://www.aljazeera.com" />
+      <outline type="rss" text="DW News - Top Stories" title="DW News - Top Stories" xmlUrl="https://rss.dw.com/rdf/rss-en-all" htmlUrl="https://www.dw.com/en" />
+      <outline type="rss" text="UN News - Global Perspective" title="UN News - Global Perspective" xmlUrl="https://news.un.org/feed/subscribe/en/news/all/rss.xml" htmlUrl="https://news.un.org" />
+      <outline type="rss" text="NPR - World" title="NPR - World" xmlUrl="https://feeds.npr.org/1004/rss.xml" htmlUrl="https://www.npr.org/sections/world/" />
+      <outline type="rss" text="France 24 - English" title="France 24 - English" xmlUrl="https://www.france24.com/en/rss" htmlUrl="https://www.france24.com/en/" />
+      <outline type="rss" text="Foreign Policy" title="Foreign Policy" xmlUrl="https://foreignpolicy.com/feed/" htmlUrl="https://foreignpolicy.com" />
+      <outline type="rss" text="South Asia News (BBC)" title="South Asia News (BBC)" xmlUrl="https://feeds.bbci.co.uk/news/world/asia/rss.xml" htmlUrl="https://www.bbc.com/news/world/asia" />
+      <outline type="rss" text="The Guardian - World" title="The Guardian - World" xmlUrl="https://www.theguardian.com/world/rss" htmlUrl="https://www.theguardian.com/world" />
+      <outline type="rss" text="The New York Times - World" title="The New York Times - World" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/World.xml" htmlUrl="https://www.nytimes.com/section/world" />
+      <outline type="rss" text="Council on Foreign Relations (CFR)" title="Council on Foreign Relations (CFR)" xmlUrl="https://www.cfr.org/feed" htmlUrl="https://www.cfr.org" />
+    </outline>
+    <outline text="English Vocabulary, Grammar &amp; Writing" title="English Vocabulary, Grammar &amp; Writing">
+      <outline type="rss" text="Merriam-Webster - Word of the Day" title="Merriam-Webster - Word of the Day" xmlUrl="https://www.merriam-webster.com/wotd/feed/rss2" htmlUrl="https://www.merriam-webster.com/word-of-the-day" />
+      <outline type="rss" text="Wordsmith - A.Word.A.Day" title="Wordsmith - A.Word.A.Day" xmlUrl="https://wordsmith.org/awad/rss1.xml" htmlUrl="https://wordsmith.org/awad/" />
+      <outline type="rss" text="Language Log" title="Language Log" xmlUrl="https://languagelog.ldc.upenn.edu/nll/?feed=rss2" htmlUrl="https://languagelog.ldc.upenn.edu/nll/" />
+      <outline type="rss" text="Daily Writing Tips" title="Daily Writing Tips" xmlUrl="https://www.dailywritingtips.com/feed/" htmlUrl="https://www.dailywritingtips.com" />
+    </outline>
+    <outline text="General Knowledge, Economy, Geography &amp; Environment" title="General Knowledge, Economy, Geography &amp; Environment">
+      <outline type="rss" text="Mongabay - Environment &amp; Conservation" title="Mongabay - Environment &amp; Conservation" xmlUrl="https://news.mongabay.com/feed/" htmlUrl="https://news.mongabay.com" />
+      <outline type="rss" text="ScienceDaily - Top Science" title="ScienceDaily - Top Science" xmlUrl="https://www.sciencedaily.com/rss/top/science.xml" htmlUrl="https://www.sciencedaily.com" />
+      <outline type="rss" text="Phys.org - Science &amp; Tech" title="Phys.org - Science &amp; Tech" xmlUrl="https://phys.org/rss-feed/" htmlUrl="https://phys.org" />
+      <outline type="rss" text="Smithsonian Magazine" title="Smithsonian Magazine" xmlUrl="https://www.smithsonianmag.com/rss/latest_articles/" htmlUrl="https://www.smithsonianmag.com" />
+      <outline type="rss" text="Aeon Magazine" title="Aeon Magazine" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co" />
+      <outline type="rss" text="Asian Development Bank (ADB) News" title="Asian Development Bank (ADB) News" xmlUrl="https://www.adb.org/rss/news" htmlUrl="https://www.adb.org/news" />
+      <outline type="rss" text="NASA Breaking News" title="NASA Breaking News" xmlUrl="https://www.nasa.gov/feed/" htmlUrl="https://www.nasa.gov" />
+      <outline type="rss" text="The Daily Star - Environment" title="The Daily Star - Environment" xmlUrl="https://www.thedailystar.net/taxonomy/term/21/rss.xml" htmlUrl="https://www.thedailystar.net/environment" />
+      <outline type="rss" text="IMF &amp; World Bank News on BD (via Google News)" title="IMF &amp; World Bank News on BD (via Google News)" xmlUrl="https://news.google.com/rss/search?q=(IMF%20OR%20%22World%20Bank%22%20OR%20ADB)%20Bangladesh&amp;hl=en-BD&amp;gl=BD&amp;ceid=BD:en" htmlUrl="https://news.google.com" />
+    </outline>
+  </body>
+</opml>

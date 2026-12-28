@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Play in mpv (Android)",
+  "version": "1.0.0",
+  "description": "Mobile stream sniffer for Lemur/Mises Browser that opens video/.m3u8 streams in mpvKt, mpv-android, or MX Player with 1-tap subtitle downloads.",
+  "permissions": [
+    "webRequest",
+    "tabs",
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Play in mpv (Android)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
